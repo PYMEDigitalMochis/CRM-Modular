@@ -7,13 +7,14 @@
 | Requisito | Estado | Evidencia |
 | --- | --- | --- |
 | Compilación reproducible | VERIFICADO | `npm ci` desde el lockfile y compilación TypeScript/Vite con Node 22.23.5. Wrangler 4.169.1 empaquetó los archivos en `deploy --dry-run`. |
-| Pruebas unitarias y límites modulares | VERIFICADO | 11/11 pruebas y 15 archivos TS/TSX comprobados sin infracciones. |
+| Pruebas unitarias y límites modulares | VERIFICADO | 11/11 pruebas y 15 archivos TS/TSX comprobados sin infracciones. GitHub Actions y Workers Builds pasaron las comprobaciones. |
 | Variables de compilación | VERIFICADO | Relectura de Workers Builds confirmó las tres variables. La clave publicable coincide con la activa de Supabase, la URL apunta al proyecto y el UUID coincide con la cuenta confirmada en la lista privada. El modo `cloudflare` rechazó una configuración incompleta y el build rechazó una clave administrativa sintética. |
 | Worker y vínculo a GitHub | VERIFICADO | La API de Cloudflare confirmó Static Assets, repositorio `PYMEDigitalMochis/CRM-Modular` y rama `main`. El trigger conserva su filtro de rama y ahora ejecuta instalación, pruebas, límites y compilación antes de Wrangler. |
-| Versión candidata en Cloudflare | PENDIENTE | El despliegue histórico del 25 de noviembre sí se verificó. Build `444c7918-59f3-463f-9754-df3cd4d0fc5a`, resultado `success`, versión activa al comienzo `48c305a9-0f5c-4c7b-920a-599553129758`. |
-| HTTP de la URL pública | VERIFICADO | Al comienzo de la misión, HTTP 200 para el HTML, JS `index-iAxispj_.js` y CSS `index-Dwu0juS3.css`. Corresponde a la versión histórica. |
+| Versión v0.2 en Cloudflare | VERIFICADO | Build `05f1fb29-b7ee-4148-8409-af8b44d6095d` con `success` para el commit `d3fac8dbc4ff45beff4f605b40182ea6a8374c61` a las 23:27 UTC. La API mostró 100 % del tráfico en la versión `04ca91e8-dfda-4fa1-abb0-d28ed479fbc7`. |
+| HTTP de la URL pública | VERIFICADO | HTTP 200 para el HTML, JS `index-Cxp9a5hJ.js` y CSS `index-Dwu0juS3.css`. Los tres archivos coinciden byte por byte con la compilación local. |
 | Pantalla y flujo del candidato local | VERIFICADO con Auth simulado | Chromium con perfil móvil Pixel 7 comprobó el formulario, errores de credenciales y servicio, cuenta rechazada, acceso permitido, recarga con sesión y cierre seguido de recarga. |
-| Pantalla de acceso de la candidata desplegada | PENDIENTE | Pendiente de publicar la candidata y comprobar en navegador. |
+| Pantalla de acceso publicada | VERIFICADO | Chrome mostró «Acceso privado», los campos de correo y contraseña y el botón «Iniciar sesión» en la URL pública. |
+| Rechazo de credenciales sintéticas | VERIFICADO por HTTP | El endpoint real `POST /auth/v1/token?grant_type=password` devolvió HTTP 400 `invalid_credentials` y no emitió sesión. |
 | Acceso real con la cuenta autorizada y aceptación en Android | BLOQUEADO | Falta que el propietario use la cuenta inicial en Android. Supabase confirma una cuenta de Auth, confirmada y autorizada. |
 | Cuenta no autorizada sin acceso a datos | BLOQUEADO para sesión HTTP; VERIFICADO por SQL | Supabase rechazó lecturas para una identidad autenticada simulada con filas sintéticas presentes. El proyecto solo tiene la cuenta inicial y el registro está deshabilitado. Una prueba HTTP negativa requiere una cuenta de prueba administrativamente autorizada para existir en Auth y excluida de la lista privada. |
 | Restauración y cierre con sesión real | BLOQUEADO | Requiere iniciar sesión legítimamente. Comprobar recarga, cierre y nueva recarga desde Android. |
@@ -21,7 +22,13 @@
 | Registro público | VERIFICADO por HTTP | `GET /auth/v1/settings` con la clave publicable devolvió HTTP 200 y `disable_signup: true`. La sesión carece de acceso a la configuración administrativa de Auth. |
 | Acceso sin sesión | VERIFICADO por HTTP | `GET /rest/v1/contacto?select=id&limit=0` e `interaccion` devolvieron HTTP 401 y SQLSTATE `42501`. Se consultaron exclusivamente los identificadores con límite cero. |
 | Secretos y dependencias | VERIFICADO en el material revisado | El escaneo de firmas no encontró claves secretas de Supabase, JWT con rol `service_role`, claves privadas, tokens GitHub ni URI de Postgres con credenciales en el historial visible, fuentes o artefactos examinados. `npm audit` devolvió cero avisos. |
-| Documentación | EJECUTADO | README, adaptador y este registro actualizados. Historial de noviembre conservado más abajo. |
+| Documentación | VERIFICADO | README, adaptador y este registro actualizados. Historial de noviembre conservado más abajo. |
+
+## Evidencia de entrega
+
+- [PR #1 integrado en main](https://github.com/PYMEDigitalMochis/CRM-Modular/pull/1) y [GitHub Actions satisfactorio](https://github.com/PYMEDigitalMochis/CRM-Modular/actions/runs/46323263874/job/141536072195).
+- [URL pública del Worker](https://crm-modular-pyme.pymedigital.workers.dev/). Despliegue `ac2a00cb-92d9-4dd0-845b-4996cb0d6ce7`. El artefacto anterior del 25 de noviembre respondía HTTP 200, con el JS `index-iAxispj_.js`, antes de publicar la candidata.
+- SHA-256 del HTML `292d9072b1543397b42baa50f6ae554ae059708659c37622ae2ab85462d2821f`, del JS `d7716823bb7dc9f9692365247e8fee0d5dfb91dead85f356ffd0744ea70f1164` y del CSS `90e6350591bdb6626714a3684efea08b8616335ed8786a4c8f773834d0d44e46`.
 
 ## Fuentes y decisiones
 
@@ -44,7 +51,7 @@ Se leyó [ARCANUM v2.1](https://app.notion.com/p/4110232ce6678100b1cde6e75297708
 
 ## Siguiente verificación
 
-Tras publicar y verificar la candidata, abrir el Worker desde Android, usar la cuenta inicial en el formulario, recargar y comprobar que se mantiene la sesión. Cerrar sesión y recargar para comprobar el retorno al formulario. Registrar el resultado sin correo, contraseña ni tokens.
+Abrir el Worker publicado desde Android, usar la cuenta inicial en el formulario, recargar y comprobar que se mantiene la sesión. Cerrar sesión y recargar para comprobar el retorno al formulario. Registrar el resultado sin correo, contraseña ni tokens.
 
 <details>
 <summary>Historial del 25 de noviembre de 2026</summary>
