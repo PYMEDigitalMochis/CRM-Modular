@@ -1,2 +1,5 @@
 # Auth Supabase v0.2
-El adaptador usa únicamente URL y clave **publishable** en Vite; la clave service_role nunca debe ir en frontend. `VITE_ALLOWED_USER_ID` permite bloquear la UI a una cuenta preseleccionada, pero es un valor público y no constituye seguridad de servidor. El proyecto Supabase real, usuario administrador, RLS y pruebas reales aún no existen en esta entrega.
+
+La composición crea un cliente Supabase con la configuración pública validada. El adaptador transmite los eventos de Auth, incluida la sesión inicial persistida, a la aplicación mediante `AuthPort`. `VITE_ALLOWED_USER_ID` controla el acceso visual y la autorización de datos se aplica en Supabase mediante RLS y `crm_private.usuario_autorizado`.
+
+La compilación admite únicamente una clave `sb_publishable_…`. Configura las tres variables Vite en Workers Builds y consulta [el estado y las pruebas](../../../docs/estado.md).
