@@ -26,11 +26,11 @@ jobs:
       - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '22.23.5'
+          cache: npm
 
-      # Temporal: falta package-lock.json. Sustituir por npm ci cuando exista.
       - name: Instalar dependencias
-        run: npm install --no-audit --no-fund
+        run: npm ci
 
       - name: Probar lógica del núcleo
         run: npm test
@@ -38,5 +38,9 @@ jobs:
       - name: Comprobar límites de módulos
         run: npm run check:boundaries
 
-      - name: Comprobar TypeScript y compilar Vite
-        run: npm run build
+      - name: Comprobar TypeScript y compilar como Workers Builds
+        env:
+          VITE_SUPABASE_URL: https://crm.example.test
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_synthetic
+          VITE_ALLOWED_USER_ID: d2f53a2a-9429-45b6-8325-f6f608f225ee
+        run: npm run build -- --mode cloudflare
