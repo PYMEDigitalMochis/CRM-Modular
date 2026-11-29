@@ -1,3 +1,54 @@
+# Estado del núcleo v0.2
+
+**Corte del 29 de noviembre de 2026.** La autenticación v0.2 sigue abierta. Esta misión cubre Auth, verificación de RLS y despliegue. El módulo Contactos sigue siendo provisional y la Fase 1 continúa pendiente.
+
+## Estado actual
+
+| Requisito | Estado | Evidencia |
+| --- | --- | --- |
+| Compilación reproducible | VERIFICADO | `npm ci` desde el lockfile y compilación TypeScript/Vite con Node 22.23.5. Wrangler 4.169.1 empaquetó los archivos en `deploy --dry-run`. |
+| Pruebas unitarias y límites modulares | VERIFICADO | 11/11 pruebas y 15 archivos TS/TSX comprobados sin infracciones. |
+| Variables de compilación | VERIFICADO | Relectura de Workers Builds confirmó las tres variables. La clave publicable coincide con la activa de Supabase, la URL apunta al proyecto y el UUID coincide con la cuenta confirmada en la lista privada. El modo `cloudflare` rechazó una configuración incompleta y el build rechazó una clave administrativa sintética. |
+| Worker y vínculo a GitHub | VERIFICADO | La API de Cloudflare confirmó Static Assets, repositorio `PYMEDigitalMochis/CRM-Modular` y rama `main`. El trigger conserva su filtro de rama y ahora ejecuta instalación, pruebas, límites y compilación antes de Wrangler. |
+| Versión candidata en Cloudflare | PENDIENTE | El despliegue histórico del 25 de noviembre sí se verificó. Build `444c7918-59f3-463f-9754-df3cd4d0fc5a`, resultado `success`, versión activa al comienzo `48c305a9-0f5c-4c7b-920a-599553129758`. |
+| HTTP de la URL pública | VERIFICADO | Al comienzo de la misión, HTTP 200 para el HTML, JS `index-iAxispj_.js` y CSS `index-Dwu0juS3.css`. Corresponde a la versión histórica. |
+| Pantalla y flujo del candidato local | VERIFICADO con Auth simulado | Chromium con perfil móvil Pixel 7 comprobó el formulario, errores de credenciales y servicio, cuenta rechazada, acceso permitido, recarga con sesión y cierre seguido de recarga. |
+| Pantalla de acceso de la candidata desplegada | PENDIENTE | Pendiente de publicar la candidata y comprobar en navegador. |
+| Acceso real con la cuenta autorizada y aceptación en Android | BLOQUEADO | Falta que el propietario use la cuenta inicial en Android. Supabase confirma una cuenta de Auth, confirmada y autorizada. |
+| Cuenta no autorizada sin acceso a datos | BLOQUEADO para sesión HTTP; VERIFICADO por SQL | Supabase rechazó lecturas para una identidad autenticada simulada con filas sintéticas presentes. El proyecto solo tiene la cuenta inicial y el registro está deshabilitado. Una prueba HTTP negativa requiere una cuenta de prueba administrativamente autorizada para existir en Auth y excluida de la lista privada. |
+| Restauración y cierre con sesión real | BLOQUEADO | Requiere iniciar sesión legítimamente. Comprobar recarga, cierre y nueva recarga desde Android. |
+| RLS sin regresiones | VERIFICADO | Tres tablas con RLS y seis políticas de las dos tablas públicas limitadas a `authenticated` mediante el control privado. La lista privada carece de acceso de lectura de roles cliente. SQL transaccional permitió insertar contacto e interacción con el rol e identidad autorizados, denegó las lecturas de ambas filas bajo identidad simulada distinta y confirmó la reversión. El esquema y la migración se conservaron. |
+| Registro público | VERIFICADO por HTTP | `GET /auth/v1/settings` con la clave publicable devolvió HTTP 200 y `disable_signup: true`. La sesión carece de acceso a la configuración administrativa de Auth. |
+| Acceso sin sesión | VERIFICADO por HTTP | `GET /rest/v1/contacto?select=id&limit=0` e `interaccion` devolvieron HTTP 401 y SQLSTATE `42501`. Se consultaron exclusivamente los identificadores con límite cero. |
+| Secretos y dependencias | VERIFICADO en el material revisado | El escaneo de firmas no encontró claves secretas de Supabase, JWT con rol `service_role`, claves privadas, tokens GitHub ni URI de Postgres con credenciales en el historial visible, fuentes o artefactos examinados. `npm audit` devolvió cero avisos. |
+| Documentación | EJECUTADO | README, adaptador y este registro actualizados. Historial de noviembre conservado más abajo. |
+
+## Fuentes y decisiones
+
+Se leyó [ARCANUM v2.1](https://app.notion.com/p/4110232ce6678100b1cde6e75297708f) y se contrastaron el repositorio, la migración, las pruebas y las API de Supabase y Cloudflare. El historial menciona D-001 a D-010. Las búsquedas en el repositorio, sus issues, Notion y Dropbox no localizaron el registro con los textos de las diez decisiones. Se aplicaron las restricciones explícitas del encargo y la arquitectura recuperada del repositorio.
+
+- El lockfile fija las resoluciones e integridad de npm. Supabase JS 2.119.2 y Wrangler 4.169.1 quedaron fijados explícitamente. React y React DOM 19.3.1, Vite 8.4.0 y plugin React 5.2.0 declaran MIT. TypeScript 5.9.3 declara Apache-2.0. Wrangler declara MIT o Apache-2.0. Se revisaron las licencias declaradas de las dependencias transitivas, incluidas MPL-2.0 de Lightning CSS y LGPL de libvips en herramientas de compilación.
+- GitHub Actions y Cloudflare Builds usan Node 22.23.5 y `npm ci`. El trigger conserva los filtros documentales previos, usa el Wrangler instalado en el lockfile y valida el modo `cloudflare` antes de publicar. CI usa valores sintéticos. La clave real vive en Workers Builds.
+- RLS controla el acceso de datos. El navegador conserva la sesión mediante Supabase y usa el UUID para controlar la pantalla. Se distinguieron los errores de credenciales y de servicio y se conservó el mensaje de cuenta rechazada tras cerrar su sesión.
+
+## Hallazgos y riesgos residuales
+
+| ID | Prioridad | Resultado |
+| --- | --- | --- |
+| AUTH-01 | P1 | La clave faltaba en Workers Builds. Configurada y revalidada por API. El empaquetado de despliegue exige las tres variables. |
+| AUTH-02 | P1 | La instalación y el Wrangler previo no estaban fijados. Lockfile incorporado y comandos de CI y despliegue actualizados. |
+| AUTH-03 | P2 | Los avisos de la interfaz, README y adaptador describían un estado anterior del proyecto. Textos actualizados y evidencias históricas conservadas. |
+| AUTH-04 | P2 | Una transición por la pantalla denegada podía perder el mensaje de login. La interfaz conserva el estado del formulario durante la transición. |
+| AUTH-05 | P2 | El asesor de Supabase señala protección contra contraseñas filtradas deshabilitada. La función requiere plan Pro según la [documentación](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection). El asesor informa también de RLS sin políticas en la lista privada, coherente con su acceso directo cerrado. |
+| AUTH-06 | P2 | Falta el registro canónico D-001 a D-010. Su texto sigue pendiente de verificación. |
+
+## Siguiente verificación
+
+Tras publicar y verificar la candidata, abrir el Worker desde Android, usar la cuenta inicial en el formulario, recargar y comprobar que se mantiene la sesión. Cerrar sesión y recargar para comprobar el retorno al formulario. Registrar el resultado sin correo, contraseña ni tokens.
+
+<details>
+<summary>Historial del 25 de noviembre de 2026</summary>
+
 # Estado — núcleo v0.2, autenticación
 Fecha: 2026-11-25
 Decisiones: D-001 a D-010 respetadas.
@@ -61,3 +112,5 @@ Decisiones: D-001 a D-010 respetadas.
 - No existen contraseñas ni claves `service_role` en GitHub o Worker. La clave publishable, al incluirse en Vite, será visible públicamente en el navegador cuando se configure.
 - El build sin `package-lock.json` fue correcto, pero no tiene dependencias reproducibles ni caché estable; generar lockfile y cambiar a `npm ci` antes de dar por estable.
 - **No declara el proyecto terminado**: falta configurar esa variable en Cloudflare Builds, reconstruir, confirmar visualmente acceso y prueba de sesión real desde Android.
+
+</details>
