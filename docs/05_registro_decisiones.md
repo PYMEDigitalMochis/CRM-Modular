@@ -1,0 +1,100 @@
+# 05 - Registro de decisiones
+
+> Actualizar este archivo cada vez que se tome una decisión. La IA debe respetarlo y avisar si una propuesta lo contradice.
+
+## Formato
+```
+### D-000 | Título corto
+- Fecha:
+- Estado: propuesta | aceptada | reemplazada
+- Contexto:
+- Decisión:
+- Alternativas descartadas:
+- Consecuencias:
+```
+
+---
+
+### D-001 | Web app/PWA antes que app Android
+- Fecha: [completar]
+- Estado: aceptada
+- Contexto: trabajo solo desde el móvil y no quiero depender de créditos de compilación.
+- Decisión: construir primero como web app/PWA; empaquetar como app Android solo si hace falta.
+- Alternativas descartadas: app nativa desde el inicio.
+- Consecuencias: no se necesita compilar APK en cada cambio; algunas funciones del teléfono pueden quedar limitadas.
+
+### D-002 | Arquitectura de núcleo + módulos
+- Fecha: [completar]
+- Estado: aceptada
+- Contexto: el sistema crecerá con muchas utilidades.
+- Decisión: un núcleo central y módulos independientes con contrato definido y comunicación por eventos.
+- Alternativas descartadas: aplicación monolítica.
+- Consecuencias: más disciplina al inicio, pero permite agregar o quitar módulos sin romper el resto.
+
+### D-003 | Presupuesto cero
+- Fecha: [completar]
+- Estado: aceptada
+- Contexto: etapa de idea, sin ingresos aún.
+- Decisión: usar solo servicios con plan gratuito y revisar sus límites.
+- Alternativas descartadas: VPS propia.
+- Consecuencias: hay que vigilar cuotas y posibles cambios en los planes.
+
+### D-004 | Base de datos y hosting
+- Fecha: 2026-11-25
+- Estado: aceptada
+- Contexto: se necesita una infraestructura de costo inicial cero, operable desde Android y compatible con una PWA modular que podría comercializarse después.
+- Decisión: usar Supabase PostgreSQL como base de datos, Supabase Auth para autenticación y Cloudflare Workers + Static Assets para alojar la PWA. Utilizar GitHub como repositorio. En la primera etapa, la PWA podrá consumir directamente la API de Supabase con autorización y políticas RLS; utilizar Workers para lógica de servidor cuando sea necesario.
+- Alternativas descartadas para la primera etapa: Cloudflare Pages y Vercel como hosting principal; backend y base de datos autogestionados.
+- Consecuencias: arquitectura viable bajo las cuotas gratuitas disponibles; revisar las cuotas y condiciones vigentes al implementar, habilitar RLS y establecer una estrategia de exportación, respaldo y restauración antes de alojar datos comerciales importantes. Esta decisión no equivale a validar infraestructura de producción multiagencia.
+
+### D-005 | Primer módulo a construir
+- Fecha: 2026-11-25
+- Estado: aceptada
+- Contexto: la Fase 1 de la visión del proyecto requiere registrar y dar seguimiento a prospectos.
+- Decisión: construir primero el núcleo mínimo y el módulo Contactos y prospectos.
+- Alternativas descartadas: comenzar por Cotizaciones, Proyectos u otros módulos.
+- Consecuencias: se validarán primero persistencia, navegación, seguridad básica y contrato modular.
+
+### D-006 | Alcance inicial de usuarios
+- Fecha: 2026-11-25
+- Estado: aceptada
+- Contexto: inicialmente solo el propietario tendrá acceso a la aplicación; se desea comercializarla en el futuro.
+- Decisión: implementar inicialmente acceso para un único usuario, evitando introducir desde ahora roles complejos o multiagencia. Mantener la arquitectura extensible para futura comercialización.
+- Alternativas descartadas: implementar desde el inicio un sistema multiusuario/multiagencia completo.
+- Consecuencias: menor complejidad inicial; antes de comercializar deberán diseñarse aislamiento de datos, roles y administración de organizaciones.
+
+### D-007 | Distribución de módulos en la primera etapa
+- Fecha: 2026-11-25
+- Estado: aceptada
+- Contexto: se busca reducir complejidad manteniendo independencia lógica de los módulos.
+- Decisión: módulos independientes en código, compilados y desplegados junto con el núcleo (opción A).
+- Alternativas descartadas: instalación y actualización dinámica e individual de módulos desde el inicio.
+- Consecuencias: un solo despliegue por versión; se mantienen contratos, eventos y capacidad de activar/desactivar módulos para preservar independencia lógica.
+
+### D-008 | Conectividad inicial
+- Fecha: 2026-11-25
+- Estado: aceptada
+- Contexto: el objetivo es entregar una primera versión funcional con costos y complejidad mínimos.
+- Decisión: la primera versión funcionará con conexión a internet (opción A), con persistencia centralizada.
+- Alternativas descartadas: modo sin conexión y sincronización automática desde el inicio.
+- Consecuencias: menor complejidad; soporte offline puede evaluarse en fases posteriores.
+
+### D-009 | Framework frontend
+- Fecha: 2026-11-25
+- Estado: aceptada
+- Contexto: necesitamos una base modular para una PWA desarrollable desde Android y compatible con Supabase y Cloudflare.
+- Decisión: usar React + Vite + TypeScript.
+- Alternativas descartadas: no se realizó una evaluación formal de frameworks alternativos.
+- Consecuencias: se definirán contratos tipados y una compilación web; quedan por verificar versiones, licencias y flujo de trabajo desde navegador móvil.
+
+### D-010 | Organización del repositorio
+- Fecha: 2026-11-25
+- Estado: aceptada
+- Contexto: D-007 exige módulos independientes en código, compilados y desplegados juntos.
+- Decisión: mantener un único repositorio GitHub para el núcleo y los módulos, separados por carpetas y contratos explícitos.
+- Alternativas descartadas para la primera etapa: repositorios separados para módulos.
+- Consecuencias: simplifica el desarrollo móvil y el despliegue conjunto; exige límites de importación y pruebas de aislamiento.
+
+## Pendientes por decidir
+- Método de generación de PDF para cotizaciones.
+- Estrategia de respaldo y exportación de datos.
