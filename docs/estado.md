@@ -53,6 +53,14 @@ Se leyó [ARCANUM v2.1](https://app.notion.com/p/4110232ce6678100b1cde6e75297708
 
 Abrir el Worker publicado desde Android, usar la cuenta inicial en el formulario, recargar y comprobar que se mantiene la sesión. Cerrar sesión y recargar para comprobar el retorno al formulario. Registrar el resultado sin correo, contraseña ni tokens.
 
+## Continuidad documental y optimización de Builds — 29/11/2026
+- Registro D-001 a D-010 recuperado íntegro del archivo v4 suministrado por el propietario: `docs/05_registro_decisiones.md`, SHA de objeto Git `536bfda52dabba511feb8a190c096f521fdc71f4`. D-010 aprobada. No se alteraron decisiones.
+- Archivo raíz `AGENTS.md` incorporado para orientar futuras tareas de Codex hacia las decisiones, las pruebas y este estado; `README.md` enlaza ambos.
+- Dos commits de documentación en raíz (`AGENTS.md` y `README.md`) iniciaron compilaciones automáticas no necesarias. Los filtros previos eran `docs/**`, `**/*.md`, `supabase/**`.
+- Workers Builds: filtro `path_excludes` corregido a `docs/*`, `*.md`, `supabase/*`, conservando `path_includes: ["*"]` y el trigger existente. Cambio confirmado por respuesta de la API. Verificación de ausencia de nuevos builds por este commit: pendiente de comprobación posterior.
+- El registro de decisiones está disponible para Codex directamente en GitHub; no es necesario reconstruirlo desde Notion ni extraerlo del chat.
+- Pendientes obligatorios de autenticación v0.2: inicio, restauración y cierre reales desde Android; prueba HTTP con segunda cuenta autenticada excluida cuando exista un mecanismo administrativo seguro para crearla. Contactos continúa provisional; Fase 1 no cerrada.
+
 <details>
 <summary>Historial del 25 de noviembre de 2026</summary>
 
