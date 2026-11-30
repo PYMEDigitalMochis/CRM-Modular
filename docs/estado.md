@@ -22,7 +22,7 @@
 | Registro público | VERIFICADO por HTTP | `GET /auth/v1/settings` con la clave publicable devolvió HTTP 200 y `disable_signup: true`. La sesión carece de acceso a la configuración administrativa de Auth. |
 | Acceso sin sesión | VERIFICADO por HTTP | `GET /rest/v1/contacto?select=id&limit=0` e `interaccion` devolvieron HTTP 401 y SQLSTATE `42501`. Se consultaron exclusivamente los identificadores con límite cero. |
 | Secretos y dependencias | VERIFICADO en el material revisado | El escaneo de firmas no encontró claves secretas de Supabase, JWT con rol `service_role`, claves privadas, tokens GitHub ni URI de Postgres con credenciales en el historial visible, fuentes o artefactos examinados. `npm audit` devolvió cero avisos. |
-| Documentación | VERIFICADO | README, adaptador y este registro actualizados. Historial de noviembre conservado más abajo. |
+| Documentación | VERIFICADO | README, adaptador, este registro y [decisiones D-001 a D-010](05_registro_decisiones.md) incorporados. Historial de noviembre conservado más abajo. |
 
 ## Evidencia de entrega
 
@@ -32,7 +32,7 @@
 
 ## Fuentes y decisiones
 
-Se leyó [ARCANUM v2.1](https://app.notion.com/p/4110232ce6678100b1cde6e75297708f) y se contrastaron el repositorio, la migración, las pruebas y las API de Supabase y Cloudflare. El historial menciona D-001 a D-010. Las búsquedas en el repositorio, sus issues, Notion y Dropbox no localizaron el registro con los textos de las diez decisiones. Se aplicaron las restricciones explícitas del encargo y la arquitectura recuperada del repositorio.
+Se leyó [ARCANUM v2.1](https://app.notion.com/p/4110232ce6678100b1cde6e75297708f) y se contrastaron el repositorio, la migración, las pruebas y las API de Supabase y Cloudflare. **Actualización del 29/11/2026:** se recuperó la fuente documental aportada por el propietario (`05_registro_decisiones_v4.md`) y se incorporó íntegra a [docs/05_registro_decisiones.md](05_registro_decisiones.md), con coincidencia del SHA de objeto Git `536bfda52dabba511feb8a190c096f521fdc71f4`. D-001 a D-010 constan como aceptadas, incluida D-010 sobre repositorio único. D-001 a D-003 conservan la fecha literal `[completar]` sin inventar fechas. El hallazgo previo de ausencia del registro era válido al corte anterior y ahora está resuelto; no se cambiaron las decisiones.
 
 - El lockfile fija las resoluciones e integridad de npm. Supabase JS 2.119.2 y Wrangler 4.169.1 quedaron fijados explícitamente. React y React DOM 19.3.1, Vite 8.4.0 y plugin React 5.2.0 declaran MIT. TypeScript 5.9.3 declara Apache-2.0. Wrangler declara MIT o Apache-2.0. Se revisaron las licencias declaradas de las dependencias transitivas, incluidas MPL-2.0 de Lightning CSS y LGPL de libvips en herramientas de compilación.
 - GitHub Actions y Cloudflare Builds usan Node 22.23.5 y `npm ci`. El trigger conserva los filtros documentales previos, usa el Wrangler instalado en el lockfile y valida el modo `cloudflare` antes de publicar. CI usa valores sintéticos. La clave real vive en Workers Builds.
@@ -47,7 +47,7 @@ Se leyó [ARCANUM v2.1](https://app.notion.com/p/4110232ce6678100b1cde6e75297708
 | AUTH-03 | P2 | Los avisos de la interfaz, README y adaptador describían un estado anterior del proyecto. Textos actualizados y evidencias históricas conservadas. |
 | AUTH-04 | P2 | Una transición por la pantalla denegada podía perder el mensaje de login. La interfaz conserva el estado del formulario durante la transición. |
 | AUTH-05 | P2 | El asesor de Supabase señala protección contra contraseñas filtradas deshabilitada. La función requiere plan Pro según la [documentación](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection). El asesor informa también de RLS sin políticas en la lista privada, coherente con su acceso directo cerrado. |
-| AUTH-06 | P2 | Falta el registro canónico D-001 a D-010. Su texto sigue pendiente de verificación. |
+| AUTH-06 | P2 — RESUELTO el 29/11/2026 | Registro documental v4 aportado por el propietario, versionado íntegro en `docs/05_registro_decisiones.md` y verificado por hash Git. D-001 a D-010 aceptadas; quedan campos históricos de fecha sin completar, no bloqueantes. |
 
 ## Siguiente verificación
 
