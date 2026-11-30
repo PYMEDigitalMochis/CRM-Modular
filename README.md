@@ -4,7 +4,7 @@ Núcleo modular v0.2.0 para un único usuario. React, Vite y TypeScript compilan
 
 El acceso usa correo y contraseña. Supabase aplica RLS a `contacto` e `interaccion` mediante una lista privada de cuentas autorizadas. El UUID del frontend controla qué pantalla se muestra. Contactos sigue siendo provisional y todavía carece de formularios y persistencia en la aplicación.
 
-[Aplicación](https://crm-modular-pyme.pymedigital.workers.dev) · [Estado y evidencias](docs/estado.md)
+[Aplicación](https://crm-modular-pyme.pymedigital.workers.dev) · [Estado y evidencias](docs/estado.md) · [Decisiones D-001 a D-010](docs/05_registro_decisiones.md) · [Instrucciones para Codex](AGENTS.md)
 
 ## Desarrollo y pruebas
 
