@@ -1,6 +1,6 @@
 # Estado del núcleo v0.2
 
-**Corte del 29 de noviembre de 2026.** La autenticación v0.2 sigue abierta. Esta misión cubre Auth, verificación de RLS y despliegue. El módulo Contactos sigue siendo provisional y la Fase 1 continúa pendiente.
+**Corte actualizado el 30 de noviembre de 2026.** El propietario confirmó como OK el checklist de siete pasos de autenticación desde Android. La aceptación física se basa en su declaración, no en instrumentación independiente. La autenticación v0.2 conserva pendiente la prueba HTTP negativa con segunda cuenta autenticada excluida. Contactos sigue provisional y Fase 1 pendiente.
 
 ## Estado actual
 
@@ -15,9 +15,9 @@
 | Pantalla y flujo del candidato local | VERIFICADO con Auth simulado | Chromium con perfil móvil Pixel 7 comprobó el formulario, errores de credenciales y servicio, cuenta rechazada, acceso permitido, recarga con sesión y cierre seguido de recarga. |
 | Pantalla de acceso publicada | VERIFICADO | Chrome mostró «Acceso privado», los campos de correo y contraseña y el botón «Iniciar sesión» en la URL pública. |
 | Rechazo de credenciales sintéticas | VERIFICADO por HTTP | El endpoint real `POST /auth/v1/token?grant_type=password` devolvió HTTP 400 `invalid_credentials` y no emitió sesión. |
-| Acceso real con la cuenta autorizada y aceptación en Android | BLOQUEADO | Falta que el propietario use la cuenta inicial en Android. Supabase confirma una cuenta de Auth, confirmada y autorizada. |
+| Acceso real con la cuenta autorizada y aceptación en Android | VERIFICADO por aceptación declarada | El 30/11/2026, ante checklist de siete pasos en Chrome Android, el propietario respondió `OK`, confirmando el inicio de sesión y la aparición del núcleo. Evidencia: declaración del usuario en conversación; no se recopilaron credenciales ni tokens. |
 | Cuenta no autorizada sin acceso a datos | BLOQUEADO para sesión HTTP; VERIFICADO por SQL | Supabase rechazó lecturas para una identidad autenticada simulada con filas sintéticas presentes. El proyecto solo tiene la cuenta inicial y el registro está deshabilitado. Una prueba HTTP negativa requiere una cuenta de prueba administrativamente autorizada para existir en Auth y excluida de la lista privada. |
-| Restauración y cierre con sesión real | BLOQUEADO | Requiere iniciar sesión legítimamente. Comprobar recarga, cierre y nueva recarga desde Android. |
+| Restauración y cierre con sesión real | VERIFICADO por aceptación declarada | En el mismo checklist de Android, el propietario respondió `OK` para mantener sesión después de recarga, cerrar sesión y ver formulario tras nueva recarga. Sin telemetría independiente. |
 | RLS sin regresiones | VERIFICADO | Tres tablas con RLS y seis políticas de las dos tablas públicas limitadas a `authenticated` mediante el control privado. La lista privada carece de acceso de lectura de roles cliente. SQL transaccional permitió insertar contacto e interacción con el rol e identidad autorizados, denegó las lecturas de ambas filas bajo identidad simulada distinta y confirmó la reversión. El esquema y la migración se conservaron. |
 | Registro público | VERIFICADO por HTTP | `GET /auth/v1/settings` con la clave publicable devolvió HTTP 200 y `disable_signup: true`. La sesión carece de acceso a la configuración administrativa de Auth. |
 | Acceso sin sesión | VERIFICADO por HTTP | `GET /rest/v1/contacto?select=id&limit=0` e `interaccion` devolvieron HTTP 401 y SQLSTATE `42501`. Se consultaron exclusivamente los identificadores con límite cero. |
@@ -51,7 +51,7 @@ Se leyó [ARCANUM v2.1](https://app.notion.com/p/4110232ce6678100b1cde6e75297708
 
 ## Siguiente verificación
 
-Abrir el Worker publicado desde Android, usar la cuenta inicial en el formulario, recargar y comprobar que se mantiene la sesión. Cerrar sesión y recargar para comprobar el retorno al formulario. Registrar el resultado sin correo, contraseña ni tokens.
+Aceptación de uso en Android comunicada como `OK` por el propietario el 30/11/2026, cubriendo los siete pasos de la prueba de login, recarga, cierre y nueva recarga. Pendiente: acceso HTTP negativo de una segunda cuenta autenticada excluida, únicamente cuando se disponga de una cuenta de prueba administrativamente creada sin afectar datos reales. Próxima fase de desarrollo: Contactos y prospectos conforme a D-005, con persistencia, búsqueda y seguimiento; no declarar terminada Fase 1.
 
 ## Continuidad documental y optimización de Builds — 29/11/2026
 - Registro D-001 a D-010 recuperado íntegro del archivo v4 suministrado por el propietario: `docs/05_registro_decisiones.md`, SHA de objeto Git `536bfda52dabba511feb8a190c096f521fdc71f4`. D-010 aprobada. No se alteraron decisiones.
