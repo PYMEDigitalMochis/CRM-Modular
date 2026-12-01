@@ -10,3 +10,6 @@ FALL: reducir fragmentación; conservar una misión, pruebas al cierre y compuer
 
 ## FALL preventivo
 Normalizar UUID de respaldo antes de unicidad y FK, rechazar fechas imposibles antes de restaurar, mantener precisión PostgreSQL hasta seis decimales. Ensayo bloquea lista privada durante la transacción y coteja todas las columnas exportadas mediante EXCEPT, además de propietario, archivado y conteos. Formulario permite fecha/hora local, aborta operaciones al desmontar la vista y sanitiza fallos de guardado. Ajustes de controles móviles. Regresiones agrupadas en la misma PR; no cambios en producción.
+
+## Ratificación y autorización
+D-011 aceptada por titular el 01/12/2026. Cuenta temporal excluida, prueba, revocación, baja exacta y publicación autorizadas bajo compuerta de seguridad HTTP real, respaldo y costo cero. Acceso administrativo oficial aún no disponible desde herramientas de este chat. No nueva autorización requerida para esas acciones; falta capacidad efectiva. Mantener datos reales fuera de QA y no utilizar secretos en frontend o repositorio. No declarar fase cerrada.
