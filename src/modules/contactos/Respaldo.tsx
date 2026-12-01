@@ -1,11 +1,11 @@
-import {useEffect,useRef,useState} from 'react';
+import {useLayoutEffect,useRef,useState} from 'react';
 import type {SeguimientoRepository,Snapshot} from './seguimiento';
 import {cifrar,descifrar,csv,sqlEnsayo} from './respaldo';
 const cc=['id','nombre','empresa','telefono','correo','origen','estado','notas','creado_en','actualizado_en'],ic=['id','contacto_id','tipo','resumen','fecha','proxima_accion','fecha_proxima_accion','creado_en','actualizado_en'];
 function download(content:string,name:string,mime:string){const url=URL.createObjectURL(new Blob([content],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
 export function Respaldo({repository,close}:{repository:SeguimientoRepository;close:()=>void}){
  const [password,setPassword]=useState(''),[confirm,setConfirm]=useState(''),[file,setFile]=useState<File|null>(null),[restored,setRestored]=useState<Snapshot|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState(''),[plain,setPlain]=useState(false);
- const scope=useRef<AbortController|null>(null),pending=useRef(false);useEffect(()=>{const c=new AbortController();scope.current=c;return()=>c.abort();},[]);
+ const scope=useRef<AbortController|null>(null),pending=useRef(false);useLayoutEffect(()=>{const c=new AbortController();scope.current=c;return()=>c.abort();},[]);
  async function run(task:(signal:AbortSignal)=>Promise<void>){const signal=scope.current?.signal;if(!signal||signal.aborted||pending.current)return;pending.current=true;setBusy(true);setError('');setMessage('');try{await task(signal);}catch(e){if(!signal.aborted)setError(e instanceof Error?e.message:'No se completó la operación.');}finally{pending.current=false;if(!signal.aborted)setBusy(false);}}
  const stamp=()=>new Date().toISOString().slice(0,10);
  return <section className="panel contactos"><button disabled={busy} onClick={close}>Volver a contactos</button><h1>Exportación y respaldo</h1><p>Contactos activos e interacciones visibles. No incluye Auth, credenciales, archivados ni otros módulos. Evita modificar datos durante la exportación.</p>

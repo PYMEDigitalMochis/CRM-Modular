@@ -19,3 +19,18 @@ test('respaldo cifrado real, sal aleatoria, contraseña errónea y alteración',
 test('CSV protege fórmulas y conserva comillas, salto y UTF-8',()=>{const out=csv([{n:' =HYPERLINK("x")',m:'línea,\n"2"'}],['n','m']);assert.ok(out.includes("' =HYPERLINK"));assert.ok(out.includes('línea,\n""2""'));assert.ok(out.startsWith('\uFEFF'));});
 test('snapshot usa doble lectura y rechaza cambios en datos',async()=>{let calls=0;const r=repo(async url=>{calls++;const isC=new URL(url).pathname.endsWith('/contacto');return Response.json(isC?[c]:[calls>3?{...row,resumen:'distinto'}:row],{headers:{'Content-Range':'0-0/1'}});});await assert.rejects(r.snapshot(),/cambiaron/);assert.equal(calls,4);});
 test('SQL de recuperación no concatena texto del usuario y termina en rollback',()=>{const s=sqlEnsayo({...snap,contactos:[{...c,nombre:"QA '); DROP TABLE contacto; --"}]});assert.ok(s.includes('LOCK TABLE'));assert.ok(s.includes('Base no vacía'));assert.ok(!s.includes('DROP TABLE'));assert.ok(s.trim().endsWith('ROLLBACK;'));assert.ok(!s.includes('COMMIT;'));});
+
+test('FALL: UUID equivalentes no eluden detección de duplicados y fecha imposible no se normaliza',()=>{
+ assert.throws(()=>validarSnapshot({...snap,contactos:[c,{...c,id:c.id.toUpperCase()}]}),/duplicado/);
+ assert.throws(()=>validarSnapshot({...snap,contactos:[{...c,creado_en:'2026-02-30T00:00:00Z'}]}),/Fecha/);
+ const normalized=validarSnapshot({...snap,contactos:[{...c,id:c.id.toUpperCase()}],interacciones:[{...row,contacto_id:cid.toUpperCase()}]});
+ assert.equal(normalized.contactos[0].id,cid);assert.equal(normalized.interacciones[0].contacto_id,cid);
+ assert.equal(validarSnapshot({...snap,contactos:[{...c,actualizado_en:'2026-12-01T00:00:00.123456+00:00'}]}).contactos[0].actualizado_en,'2026-12-01T00:00:00.123456+00:00');
+});
+test('snapshot estable recupera ambas entidades y conserva relaciones',async()=>{
+ let calls=0;const r=repo(async url=>{calls++;return Response.json(new URL(url).pathname.endsWith('/contacto')?[c]:[row],{headers:{'Content-Range':'0-0/1'}});});
+ const result=await r.snapshot();assert.equal(calls,4);assert.deepEqual(result.contactos,[c]);assert.deepEqual(result.interacciones,[row]);assert.equal(result.formato,'crm-activos-v1');
+});
+test('ensayo compara el contenido y propietario, congela lista privada y no confirma cambios',()=>{
+ const sql=sqlEnsayo(snap);assert.ok(sql.includes('LOCK TABLE crm_private.usuario_autorizado IN SHARE MODE'));assert.equal((sql.match(/ EXCEPT SELECT /g)||[]).length,2);assert.ok(sql.includes('propietario_id IS DISTINCT FROM owner_id'));assert.ok(sql.trim().endsWith('ROLLBACK;'));
+});

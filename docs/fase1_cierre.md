@@ -7,3 +7,6 @@
 - Regresión C1, límites, build, QA móvil consolidado en una aceptación, limpieza exacta y respaldo operativo previo a publicación. No fusionar ni desplegar hasta autorización aplicable y D-011/recuperación verificada. No iniciar cotizaciones.
 
 FALL: reducir fragmentación; conservar una misión, pruebas al cierre y compuertas de seguridad sin bloquear ingeniería independiente. Si falla CI, corregir mismo PR, no rehacer C1. Si falta cuenta temporal, dejar seguridad HTTP bloqueada y continuar candidato con datos sintéticos. Cuotas no medidas, $0 MXN, no nuevas dependencias.
+
+## FALL preventivo
+Normalizar UUID de respaldo antes de unicidad y FK, rechazar fechas imposibles antes de restaurar, mantener precisión PostgreSQL hasta seis decimales. Ensayo bloquea lista privada durante la transacción y coteja todas las columnas exportadas mediante EXCEPT, además de propietario, archivado y conteos. Formulario permite fecha/hora local, aborta operaciones al desmontar la vista y sanitiza fallos de guardado. Ajustes de controles móviles. Regresiones agrupadas en la misma PR; no cambios en producción.
