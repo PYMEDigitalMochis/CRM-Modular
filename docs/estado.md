@@ -1,6 +1,6 @@
 # Estado del núcleo v0.2
 
-**Corte actualizado el 30 de noviembre de 2026.** El propietario confirmó como OK el checklist de siete pasos de autenticación desde Android. La aceptación física se basa en su declaración, no en instrumentación independiente. La autenticación v0.2 conserva pendiente la prueba HTTP negativa con segunda cuenta autenticada excluida. Contactos sigue provisional y Fase 1 pendiente.
+**Corte por rama:** en `main` permanece el núcleo v0.2 y Contactos provisional; esta rama `feat/c1-contactos` contiene C1 v0.3 implementado y verificado mediante CI y simulación, todavía sin merge ni aceptación real de persistencia/Android v0.3. La autenticación v0.2 fue aceptada por el propietario desde Android el 30/11/2026 (declaración, no instrumentación). Continúa pendiente la prueba HTTP negativa con segunda cuenta excluida. Fase 1 sigue abierta.
 
 ## Hito C1 — Contactos v0.3 (01/12/2026)
 
