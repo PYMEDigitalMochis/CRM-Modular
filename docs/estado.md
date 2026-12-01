@@ -61,6 +61,14 @@ Aceptación de uso en Android comunicada como `OK` por el propietario el 30/11/2
 - El registro de decisiones está disponible para Codex directamente en GitHub; no es necesario reconstruirlo desde Notion ni extraerlo del chat.
 - Pendientes obligatorios de autenticación v0.2: inicio, restauración y cierre reales desde Android; prueba HTTP con segunda cuenta autenticada excluida cuando exista un mecanismo administrativo seguro para crearla. Contactos continúa provisional; Fase 1 no cerrada.
 
+## Preparación de Hito C1 — Contactos v0.3 (30/11/2026)
+- **Objetivo C1:** listar, crear, editar, buscar y filtrar contactos con persistencia en `public.contacto`, inyección mediante puerto/adaptador, interfaz Android y pruebas sintéticas. No incorpora todavía historial de interacciones ni exportación; ambos continúan siendo requisitos de la Fase 1.
+- **Tarea de ingeniería creada:** [GitHub issue #2](https://github.com/PYMEDigitalMochis/CRM-Modular/issues/2), acotada para Codex, con criterios de aceptación, arquitectura, permisos, pruebas y parada segura. **Estado: PENDIENTE de ejecución por Codex**. La creación de la issue no implica que Codex la haya iniciado.
+- **PMPTC aprobado aplicado a la preparación:** primera opción provisional GPT-6.2 Sol · esfuerzo Intermedio · velocidad Normal, según modelo realmente disponible; cuota de Codex desconocida. Escalamiento Alto solo con evidencia y checkpoint; alternativa localizada GPT-6.1 Sol · Intermedio · Normal. La selección de modelo en la UI no está automatizada.
+- `AGENTS.md` actualizado para reflejar la aceptación de autenticación real desde Android (declaración `OK` del propietario) y la regla de selección adaptativa de Codex. No se modificó código funcional ni infraestructura.
+- **Puerta C1:** implementación en rama + PR, QA sin datos reales, revisión antes de fusionar a `main` porque Builds despliega automáticamente a producción. No afirmar persistencia real verificada antes de su prueba.
+- **Pendiente de seguridad transversal:** sesión HTTP negativa de una segunda identidad autenticada no autorizada; la prueba SQL negativa existente se conserva.
+
 <details>
 <summary>Historial del 25 de noviembre de 2026</summary>
 
