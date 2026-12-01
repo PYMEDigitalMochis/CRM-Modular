@@ -30,7 +30,17 @@ Precedencia: controles de seguridad y autorización, instrucción explícita act
 7. Informar estados precisos: PENDIENTE, EN EJECUCIÓN, EJECUTADO, VERIFICADO, BLOQUEADO o CERRADO. No declarar cierre si faltan criterios obligatorios.
 
 ## Estado de continuidad
-El núcleo v0.2 está desplegado en `crm-modular-pyme.pymedigital.workers.dev`. Codex y Cloudflare verificaron compilación y despliegue, pero **el login, restauración y cierre con una sesión real en Android siguen sin aceptación física**. La prueba de acceso a datos por una segunda cuenta autenticada excluida sigue pendiente; existe prueba negativa SQL simulada. El módulo Contactos permanece provisional y la Fase 1 no está terminada. Consultar `docs/estado.md` para actualizaciones posteriores; este párrafo no sustituye ese registro.
+El núcleo v0.2 está desplegado en `crm-modular-pyme.pymedigital.workers.dev`. El propietario confirmó `OK` en el checklist de inicio, recarga, cierre y nueva recarga desde Android el 30/11/2026: **aceptación física declarada, no prueba instrumentada independiente**. La prueba HTTP negativa por una segunda cuenta autenticada excluida sigue pendiente; existe prueba negativa SQL simulada. El módulo Contactos permanece provisional y la Fase 1 no está terminada. Consultar `docs/estado.md` para actualizaciones posteriores; este párrafo no sustituye ese registro.
+
+## Selección adaptativa para misiones Codex (ARCANUM/PMPTC, 30/11/2026)
+Antes de recomendar una ejecución, identificar tarea concreta, estado vigente, riesgos, cuota real por recurso y opciones visibles en el selector. No elegir por antigüedad o potencia presunta. El inventario observado en capturas del 30/11/2026 es **provisional**:
+- Documentación/cambios mecánicos: GPT-6 Luna · Bajo · Normal.
+- Interfaz y revisión visual: GPT-6.1 Terra · Intermedio · Normal.
+- Correcciones locales y mantenimiento: GPT-6.1 Sol · Intermedio · Normal.
+- Integración funcional de varios pasos: GPT-6.2 Sol · Intermedio · Normal; Alto solo si hay necesidad comprobada.
+- Bloqueos complejos de arquitectura: GPT-6 Astra o GPT-6.2 Astra · Alto · Normal, con justificación de cuota y alcance.
+
+La selección debe incluir alternativa de menor consumo, criterio de escalamiento, límites de alcance, parada segura y aceptación verificable. Cuota desconocida se marca como tal; velocidad Rápida solo con mayor consumo justificado. **AGENTS.md no configura ni pulsa el selector Codex**: esa elección requiere interacción del propietario o una integración autorizada y comprobada. Evitar misiones largas sin checkpoints y repetir trabajo ya acreditado.
 
 ## Fase 1 y decisiones aún abiertas
 Criterios funcionales: crear, editar, buscar y seguir prospectos desde Android; estados controlados, datos persistentes y exportables. La estrategia de exportación/respaldo y el PDF de cotizaciones permanecen pendientes de decisión: no inventarlos ni declararlos aprobados.
