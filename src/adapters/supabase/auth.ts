@@ -1,24 +1,15 @@
-import { createClient } from '@supabase/supabase-js';
 import { evaluateIdentity } from '../../core/auth/policy';
 import type { AuthPort, AuthStatus } from '../../core/auth/contract';
-import { readAuthConfig } from './config';
-
-const { config } = readAuthConfig({
-  VITE_SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL,
-  VITE_SUPABASE_PUBLISHABLE_KEY: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-  VITE_ALLOWED_USER_ID: import.meta.env.VITE_ALLOWED_USER_ID,
-});
+import { allowedId as configuredId, client as sharedClient } from './client';
 
 export function createAuthPort(): AuthPort {
-  if (!config) {
+  const client = sharedClient;
+  const allowedId = configuredId;
+  if (!client || !allowedId) {
     return { subscribe: (notify) => { notify({ kind: 'unconfigured' }); return () => {}; },
       signIn: async () => { throw new Error('Supabase no está configurado.'); },
       signOut: async () => {} };
   }
-  const { url, publicKey, allowedId } = config;
-  const client = createClient(url, publicKey, {
-    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: false },
-  });
   return {
     subscribe(notify: (status: AuthStatus) => void) {
       let active = true;

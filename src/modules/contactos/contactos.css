@@ -1,0 +1,24 @@
+.contactos { overflow-wrap: anywhere; }
+.contactos form { max-width: 34rem; }
+.contactos fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
+.contactos label, .contactos-field { display: grid; gap: .35rem; margin: .75rem 0; }
+.contactos input, .contactos select, .contactos textarea {
+  width: 100%; min-height: 44px; padding: .6rem; border: 1px solid #bdc9d7;
+  border-radius: .5rem; background: white; color: inherit; font: inherit;
+}
+.contactos button {
+  min-height: 44px; padding: .55rem .9rem; border: 1px solid #2360a4;
+  border-radius: .5rem; background: #2360a4; color: white;
+}
+.contactos button:disabled { opacity: .65; }
+.contactos-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.contactos ul { list-style: none; padding: 0; }
+.contactos li {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: .75rem; padding: .75rem 0; border-bottom: 1px solid #dce4ee;
+}
+.contactos li span { display: block; }
+@media (min-width: 600px) {
+  .contactos-filters { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: end; }
+}
+.contactos-field label { margin: 0; }

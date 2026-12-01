@@ -1,6 +1,22 @@
 # Estado del núcleo v0.2
 
-**Corte actualizado el 30 de noviembre de 2026.** El propietario confirmó como OK el checklist de siete pasos de autenticación desde Android. La aceptación física se basa en su declaración, no en instrumentación independiente. La autenticación v0.2 conserva pendiente la prueba HTTP negativa con segunda cuenta autenticada excluida. Contactos sigue provisional y Fase 1 pendiente.
+**Corte por rama:** en `main` permanece el núcleo v0.2 y Contactos provisional; esta rama `feat/c1-contactos` contiene C1 v0.3 implementado y verificado mediante CI y simulación, todavía sin merge ni aceptación real de persistencia/Android v0.3. La autenticación v0.2 fue aceptada por el propietario desde Android el 30/11/2026 (declaración, no instrumentación). Continúa pendiente la prueba HTTP negativa con segunda cuenta excluida. Fase 1 sigue abierta.
+
+## Hito C1 — Contactos v0.3 (01/12/2026)
+
+### Corrección focalizada C1-AUD-01 / C1-AUD-02
+- Creación con UUID interno estable por borrador, relectura exacta ante resultado incierto y antes del reintento pendiente; la PK impide duplicar la misma operación. No es deduplicación global entre borradores independientes ni persistencia del intento tras recargar la página. No se modifica el esquema ni se aceptan IDs de los campos del formulario.
+- Paginación por PK estable, orden de presentación por fecha, cuenta exacta, detección de duplicados, rangos inválidos y resultados incompletos; un reinicio acotado, error explícito si persiste. No promete una instantánea frente a cambios compensados concurrentes.
+- Se incorporan siete regresiones sintéticas. CI del nuevo commit pendiente de resultado al escribir esta nota. Sin merge, despliegue, datos reales ni cambios RLS. Mantener compuertas de persistencia real y Android.
+
+**EJECUTADO en `feat/c1-contactos` y VERIFICADO en Cloud con servicios simulados.** Base `dc76652` de `main`. Checkpoint A `ff9596a` (puerto y adaptador), B `1cc409c` (UI y eventos) y regresión de código `a2ea6ed` (etiquetas y ediciones desactualizadas). Este registro cierra el checkpoint C de evidencia. Ver [issue #2](https://github.com/PYMEDigitalMochis/CRM-Modular/issues/2).
+
+- Contactos lista filas activas de `public.contacto`, pagina por orden estable, crea y edita mediante el cliente compartido con Auth. Busca en nombre, empresa, teléfono y correo y combina la consulta con el estado. Las ediciones comprueban la versión leída y los eventos se emiten tras confirmar la escritura.
+- **PASS** en Cloud con Node.js 22.23.5: `npm ci`, `npm test` (20/20), `npm run check:boundaries` (19 archivos) y TypeScript/Vite en modo Cloudflare con variables sintéticas de CI.
+- **PASS simulado** en Chromium con perfil Pixel 7 y respuestas HTTP interceptadas: error y reintento de listado, vacío, validación, creación con doble pulsación, búsqueda y filtro, edición, nueva lectura, activación y desactivación, cierre de sesión y ancho móvil. Las pruebas unitarias verifican que una respuesta tardía tras cerrar sesión se descarte.
+- ARCANUM v2.1 devolvió HTTP 403 en esta instancia. Se aplicaron sus reglas recogidas en `AGENTS.md` y el issue, junto con D-001 a D-010. Se conservó la aceptación declarada de Auth v0.2.
+- **PR #3 ABIERTO COMO BORRADOR (01/12/2026).** El proxy usado por Codex devolvió HTTP 403 a la API GraphQL, pero la conexión independiente de GitHub de ChatGPT creó y verificó [PR #3](https://github.com/PYMEDigitalMochis/CRM-Modular/pull/3) desde `feat/c1-contactos` hacia `main`. **No fusionado ni desplegado**. Esta corrección es solo documental; no reemplaza las pruebas realizadas por Codex sobre el código.
+- Próxima compuerta tras la revisión: validar persistencia en Supabase autorizado y uso físico en Android v0.3. La prueba HTTP negativa con segunda cuenta autenticada excluida continúa pendiente. Fase 1 sigue abierta.
 
 ## Estado actual
 
