@@ -58,6 +58,19 @@ test('crea y actualiza con confirmación, sin enviar metadatos protegidos', asyn
   assert.deepEqual(methods, ['POST', 'PATCH']);
 });
 
+test('una edición obsoleta rechazada por el servidor no se confirma', async () => {
+  const repo = repository(async (_url, request) => {
+    assert.equal(request.method, 'PATCH');
+    return Response.json(
+      { code: 'PGRST116', message: 'La fila ya cambió o no existe' },
+      { status: 406 },
+    );
+  });
+  await assert.rejects(repo.update(row, input), {
+    message: 'No se pudo actualizar el contacto.',
+  });
+});
+
 test('la capa de datos sanitiza fallos de red y escrituras rechazadas', async () => {
   await assert.rejects(repository(async () => { throw new Error('detalle privado'); }).list(), {
     message: 'No se pudieron cargar los contactos.',
