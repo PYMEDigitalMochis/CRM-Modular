@@ -19,7 +19,7 @@ export function createContactSave(repository: ContactosRepository, publish: (eve
     try {
       const payload = validarContacto(input);
       const saved = previous
-        ? await repository.update(previous.id, payload, signal)
+        ? await repository.update(previous, payload, signal)
         : await repository.create(payload, signal);
       if (signal.aborted) return;
       const tipo = previous ? 'contacto.estado_cambiado' : 'contacto.creado';

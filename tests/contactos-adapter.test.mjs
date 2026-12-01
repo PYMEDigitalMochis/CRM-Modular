@@ -45,13 +45,16 @@ test('crea y actualiza con confirmación, sin enviar metadatos protegidos', asyn
     assert.equal(body.nombre, 'Ana');
     for (const key of ['id', 'propietario_id', 'creado_en', 'eliminado_en']) assert.ok(!(key in body));
     if (request.method === 'PATCH') {
-      assert.equal(new URL(url).searchParams.get('id'), 'eq.' + id);
+      const params = new URL(url).searchParams;
+      assert.equal(params.get('id'), 'eq.' + id);
+      assert.equal(params.get('actualizado_en'), 'eq.' + row.actualizado_en);
+      assert.equal(params.get('estado'), 'eq.' + row.estado);
       assert.ok(Number.isFinite(Date.parse(body.actualizado_en)));
     } else assert.ok(!('actualizado_en' in body));
     return Response.json(row);
   });
   assert.deepEqual(await repo.create({ ...input, id }), row);
-  assert.deepEqual(await repo.update(id, input), row);
+  assert.deepEqual(await repo.update(row, input), row);
   assert.deepEqual(methods, ['POST', 'PATCH']);
 });
 
@@ -61,5 +64,5 @@ test('la capa de datos sanitiza fallos de red y escrituras rechazadas', async ()
   });
   const denied = repository(async () => Response.json({ message: 'detalle privado' }, { status: 403 }));
   await assert.rejects(denied.create(input), { message: 'No se pudo crear el contacto.' });
-  await assert.rejects(denied.update(id, input), { message: 'No se pudo actualizar el contacto.' });
+  await assert.rejects(denied.update(row, input), { message: 'No se pudo actualizar el contacto.' });
 });

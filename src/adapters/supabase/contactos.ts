@@ -33,12 +33,13 @@ export function createContactosRepository(client: SupabaseClient | null): Contac
       if (error || !data) throw new Error('No se pudo crear el contacto.');
       return data;
     },
-    async update(id, input, signal) {
+    async update(previous, input, signal) {
       if (!client) throw new Error('Supabase no está configurado.');
       signal?.throwIfAborted();
       const query = client.from('contacto')
         .update({ ...validarContacto(input), actualizado_en: new Date().toISOString() })
-        .eq('id', id).is('eliminado_en', null).select(columns);
+        .eq('id', previous.id).eq('actualizado_en', previous.actualizado_en)
+        .eq('estado', previous.estado).is('eliminado_en', null).select(columns);
       const { data, error } = await (signal ? query.abortSignal(signal) : query).single();
       if (error || !data) throw new Error('No se pudo actualizar el contacto.');
       return data;

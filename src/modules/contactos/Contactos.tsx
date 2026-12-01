@@ -43,6 +43,11 @@ export function Contactos({ repository, publish }: {
     return () => { active = false; };
   }, [repository, attempt]);
 
+  function reload() {
+    setList({ kind: 'loading' });
+    setAttempt(value => value + 1);
+  }
+
   function openEditor(previous: Contacto | null) {
     setError('');
     setNotice('');
@@ -79,7 +84,7 @@ export function Contactos({ repository, publish }: {
       setNotice(editor.previous ? 'Cambios guardados.' : 'Contacto creado.');
     } catch {
       if (!signal.aborted) setError(editor.previous
-        ? 'No se pudieron confirmar los cambios. Revisa tu conexión e inténtalo de nuevo.'
+        ? 'No se pudieron confirmar los cambios. Revisa tu conexión o vuelve al listado para recargar el contacto.'
         : 'No se pudo confirmar la creación. Revisa el listado antes de volver a enviarlo.');
     } finally {
       pending.current = false;
@@ -93,7 +98,7 @@ export function Contactos({ repository, publish }: {
     {list.kind === 'loading' && <p role="status">Cargando contactos…</p>}
     {list.kind === 'error' && <>
       <p className="error" role="alert">No se pudieron cargar los contactos.</p>
-      <button type="button" onClick={() => { setList({ kind: 'loading' }); setAttempt(value => value + 1); }}>Reintentar</button>
+      <button type="button" onClick={reload}>Reintentar</button>
     </>}
     {notice && <p role="status">{notice}</p>}
     {editor && <form onSubmit={submit}>
@@ -103,16 +108,16 @@ export function Contactos({ repository, publish }: {
         <label>Empresa <input value={editor.input.empresa ?? ''} onChange={e => change('empresa', e.target.value)} /></label>
         <label>Teléfono <input type="tel" value={editor.input.telefono ?? ''} onChange={e => change('telefono', e.target.value)} /></label>
         <label>Correo <input type="email" value={editor.input.correo ?? ''} onChange={e => change('correo', e.target.value)} /></label>
-        <label>Origen <select value={editor.input.origen} onChange={e => change('origen', e.target.value as ContactoInput['origen'])}>
+        <div className="contactos-field"><label htmlFor="contacto-origen">Origen</label><select id="contacto-origen" value={editor.input.origen} onChange={e => change('origen', e.target.value as ContactoInput['origen'])}>
           {origenes.map(value => <option key={value} value={value}>{value}</option>)}
-        </select></label>
-        <label>Estado <select value={editor.input.estado} onChange={e => change('estado', e.target.value as ContactoInput['estado'])}>
+        </select></div>
+        <div className="contactos-field"><label htmlFor="contacto-estado">Estado</label><select id="contacto-estado" value={editor.input.estado} onChange={e => change('estado', e.target.value as ContactoInput['estado'])}>
           {estados.map(value => <option key={value} value={value}>{value}</option>)}
-        </select></label>
+        </select></div>
         <label>Notas <textarea rows={3} value={editor.input.notas ?? ''} onChange={e => change('notas', e.target.value)} /></label>
         <div className="contactos-actions">
           <button type="submit">Guardar</button>
-          <button type="button" onClick={() => { setEditor(null); setError(''); }}>Cancelar</button>
+          <button type="button" onClick={() => { setEditor(null); setError(''); if (error) reload(); }}>Cancelar</button>
         </div>
       </fieldset>
       {busy && <p role="status">Guardando…</p>}
@@ -125,12 +130,12 @@ export function Contactos({ repository, publish }: {
           <label>Buscar por nombre, empresa, teléfono o correo
             <input type="search" value={query} onChange={e => setQuery(e.target.value)} />
           </label>
-          <label>Filtrar por estado
-            <select value={estado} onChange={e => setEstado(e.target.value as typeof estado)}>
+          <div className="contactos-field"><label htmlFor="contactos-filtro-estado">Filtrar por estado</label>
+            <select id="contactos-filtro-estado" value={estado} onChange={e => setEstado(e.target.value as typeof estado)}>
               <option value="">Todos</option>
               {estados.map(value => <option key={value} value={value}>{value}</option>)}
             </select>
-          </label>
+          </div>
         </div>
         {!results.length && <p role="status">No hay contactos que coincidan con la búsqueda y el filtro.</p>}
         {results.length > 0 && <ul>

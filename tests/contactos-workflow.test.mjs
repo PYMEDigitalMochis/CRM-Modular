@@ -39,7 +39,7 @@ test('evita el doble envío y espera confirmación antes de emitir contacto.crea
 test('emite cambio de estado solo cuando la respuesta confirma un estado diferente', async () => {
   const events = [];
   const save = createContactSave({
-    update: async (id, input) => ({ ...input, id }),
+    update: async ({ id }, input) => ({ ...input, id }),
   }, event => events.push(event));
   const { signal } = new AbortController();
   await save({ ...ana, nombre: 'Ana actualizada' }, ana, signal);
