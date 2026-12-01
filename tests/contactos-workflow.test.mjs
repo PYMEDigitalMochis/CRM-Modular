@@ -82,3 +82,22 @@ test('descarta la respuesta tardía y los eventos cuando termina la sesión', as
   assert.equal(await save(ana, null, controller.signal), undefined);
   assert.equal(calls, 1);
 });
+
+test('el flujo conserva el identificador de una misma creación entre reintentos', async () => {
+  const ids = [];
+  const events = [];
+  const operationId = 'e5308da1-4478-48f5-9a00-f90201896640';
+  const save = createContactSave({
+    create: async (_input, _signal, id) => {
+      ids.push(id);
+      if (ids.length === 1) throw new Error('red');
+      return ana;
+    },
+  }, event => events.push(event));
+  const { signal } = new AbortController();
+  await assert.rejects(save(ana, null, signal, operationId), /red/);
+  assert.deepEqual(events, []);
+  await save(ana, null, signal, operationId);
+  assert.deepEqual(ids, [operationId, operationId]);
+  assert.equal(events.length, 1);
+});

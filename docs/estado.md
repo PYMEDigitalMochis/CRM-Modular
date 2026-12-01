@@ -4,6 +4,11 @@
 
 ## Hito C1 — Contactos v0.3 (01/12/2026)
 
+### Corrección focalizada C1-AUD-01 / C1-AUD-02
+- Creación con UUID interno estable por borrador, relectura exacta ante resultado incierto y antes del reintento pendiente; la PK impide duplicar la misma operación. No es deduplicación global entre borradores independientes ni persistencia del intento tras recargar la página. No se modifica el esquema ni se aceptan IDs de los campos del formulario.
+- Paginación por PK estable, orden de presentación por fecha, cuenta exacta, detección de duplicados, rangos inválidos y resultados incompletos; un reinicio acotado, error explícito si persiste. No promete una instantánea frente a cambios compensados concurrentes.
+- Se incorporan siete regresiones sintéticas. CI del nuevo commit pendiente de resultado al escribir esta nota. Sin merge, despliegue, datos reales ni cambios RLS. Mantener compuertas de persistencia real y Android.
+
 **EJECUTADO en `feat/c1-contactos` y VERIFICADO en Cloud con servicios simulados.** Base `dc76652` de `main`. Checkpoint A `ff9596a` (puerto y adaptador), B `1cc409c` (UI y eventos) y regresión de código `a2ea6ed` (etiquetas y ediciones desactualizadas). Este registro cierra el checkpoint C de evidencia. Ver [issue #2](https://github.com/PYMEDigitalMochis/CRM-Modular/issues/2).
 
 - Contactos lista filas activas de `public.contacto`, pagina por orden estable, crea y edita mediante el cliente compartido con Auth. Busca en nombre, empresa, teléfono y correo y combina la consulta con el estado. Las ediciones comprueban la versión leída y los eventos se emiten tras confirmar la escritura.

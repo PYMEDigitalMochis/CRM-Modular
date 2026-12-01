@@ -9,7 +9,7 @@ const empty: ContactoInput = {
 };
 
 type LoadState = { kind: 'loading' | 'error' } | { kind: 'ready'; contactos: Contacto[] };
-type Editor = { previous: Contacto | null; input: ContactoInput };
+type Editor = { previous: Contacto | null; input: ContactoInput; operationId?: string };
 
 export function Contactos({ repository, publish }: {
   repository: ContactosRepository;
@@ -51,7 +51,7 @@ export function Contactos({ repository, publish }: {
   function openEditor(previous: Contacto | null) {
     setError('');
     setNotice('');
-    setEditor({ previous, input: previous ?? empty });
+    setEditor({ previous, input: previous ?? empty, operationId: previous ? undefined : crypto.randomUUID() });
   }
 
   function change<K extends keyof ContactoInput>(key: K, value: ContactoInput[K]) {
@@ -73,7 +73,7 @@ export function Contactos({ repository, publish }: {
     pending.current = true;
     setBusy(true);
     try {
-      const saved = await save(input, editor.previous, signal);
+      const saved = await save(input, editor.previous, signal, editor.operationId);
       if (!saved || signal.aborted) return;
       setList(current => current.kind === 'ready' ? {
         kind: 'ready',
@@ -85,7 +85,7 @@ export function Contactos({ repository, publish }: {
     } catch {
       if (!signal.aborted) setError(editor.previous
         ? 'No se pudieron confirmar los cambios. Revisa tu conexión o vuelve al listado para recargar el contacto.'
-        : 'No se pudo confirmar la creación. Revisa el listado antes de volver a enviarlo.');
+        : 'No se pudo confirmar la creación. Reintentar conserva el identificador de esta operación. Si cancelas, revisa el listado antes de crear otro contacto.');
     } finally {
       pending.current = false;
       if (!signal.aborted) setBusy(false);
@@ -116,7 +116,7 @@ export function Contactos({ repository, publish }: {
         </select></div>
         <label>Notas <textarea rows={3} value={editor.input.notas ?? ''} onChange={e => change('notas', e.target.value)} /></label>
         <div className="contactos-actions">
-          <button type="submit">Guardar</button>
+          <button type="submit">{error && !editor.previous ? 'Reintentar misma creación' : 'Guardar'}</button>
           <button type="button" onClick={() => { setEditor(null); setError(''); if (error) reload(); }}>Cancelar</button>
         </div>
       </fieldset>

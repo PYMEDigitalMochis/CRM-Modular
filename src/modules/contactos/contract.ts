@@ -18,7 +18,7 @@ export interface Contacto extends ContactoInput {
 
 export interface ContactosRepository {
   list(signal?: AbortSignal): Promise<Contacto[]>;
-  create(input: ContactoInput, signal?: AbortSignal): Promise<Contacto>;
+  create(input: ContactoInput, signal?: AbortSignal, operationId?: string): Promise<Contacto>;
   update(previous: Pick<Contacto, 'id' | 'estado' | 'actualizado_en'>, input: ContactoInput, signal?: AbortSignal): Promise<Contacto>;
 }
 
