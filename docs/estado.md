@@ -1,3 +1,20 @@
+# Estado vigente — CRM-Modular v0.3
+
+## Cierre funcional C1 — 01/12/2026
+
+**C1 CERRADO en alcance funcional. Fase 1 ABIERTA.** El propietario confirmó expresamente 6/6 pruebas físicas en Android: acceso/activación, creación, búsqueda y filtro, edición a Contactado, persistencia tras recarga y tras cerrar/reabrir sesión. Aceptación declarada, no instrumentación independiente. La persistencia se corroboró mediante consulta directa en PostgreSQL: un único fixture con nombre QA C1 ANDROID, empresa equivalente tras normalización, estado contactado, propietario autorizado y sin interacciones asociadas.
+
+- Limpieza autorizada: eliminación restringida al UUID del fixture, con guardas de identidad, estado, propietario, unicidad y ausencia de relaciones dentro de operación transaccional. Verificación posterior: fixture 0, contactos 0, interacciones 0, Auth 1, autorizadas 1. Sin otros registros afectados ni cambios de esquema/RLS/Auth. No se exponen UUID ni campos opcionales.
+- [PR #3](https://github.com/PYMEDigitalMochis/CRM-Modular/pull/3) fusionada en `5dc19214dc4b61ee40b5b1badc29d7c88a8742a5`; [CI main](https://github.com/PYMEDigitalMochis/CRM-Modular/actions/runs/46654952485/job/142668784573) 28/28 PASS, 19 archivos sin violaciones, build PASS; QA independiente anterior 8/8; PostgreSQL real con rol/identidades simulados y rollback PASS.
+- Cloudflare build 6dd5b575-1b1d-492e-a915-cfcebc76dc92 success, versión 6 826268e9-a544-45aa-82b8-57f64bdfe95c al 100%; [aplicación](https://crm-modular-pyme.pymedigital.workers.dev/).
+- [Respaldo Git v0.2](https://github.com/PYMEDigitalMochis/CRM-Modular/tree/backup/pre-c1-v0.2-20261201), versión 5 de Cloudflare recuperable. No se realizó ensayo de reversión ni dump integral Auth, ZIP externo o copia Dropbox.
+- Pendiente transversal P1: HTTP negativo con una segunda identidad autenticada excluida (cuenta adicional aún no autorizada); no confundir con SQL de identidad simulada. No habilitar registro público ni usar datos comerciales reales hasta acreditar controles requeridos. Interacciones, próximas acciones, exportación/respaldo funcional y demás requisitos de Fase 1 siguen pendientes. C2 no iniciado.
+- Este cambio documental no altera código, dependencias o configuración; se evita CI redundante mediante marcador [skip ci] en mensaje de commit. D-001–D-010 intactas. Gasto nuevo $0 MXN.
+
+---
+
+## Histórico anterior (no prevalece sobre el corte vigente)
+
 # Estado del núcleo v0.2
 
 **Corte por rama:** en `main` permanece el núcleo v0.2 y Contactos provisional; esta rama `feat/c1-contactos` contiene C1 v0.3 implementado y verificado mediante CI y simulación, todavía sin merge ni aceptación real de persistencia/Android v0.3. La autenticación v0.2 fue aceptada por el propietario desde Android el 30/11/2026 (declaración, no instrumentación). Continúa pendiente la prueba HTTP negativa con segunda cuenta excluida. Fase 1 sigue abierta.
