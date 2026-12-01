@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { registry, auth } from './composition';
+import { registry, auth, contactos, publish } from './composition';
 import type { AuthStatus } from '../core/auth/contract';
-import { ContactosPlaceholder } from '../modules/contactos/ContactosPlaceholder';
+import { Contactos } from '../modules/contactos/Contactos';
 import './styles.css';
 
 function Login({ hidden }: { hidden: boolean }) {
@@ -35,7 +35,10 @@ export function App() {
   const [page, setPage] = useState<'inicio' | 'contactos'>('inicio');
   const [logoutError, setLogoutError] = useState('');
   const [closingSession, setClosingSession] = useState(false);
-  useEffect(() => auth.subscribe(setStatus), []);
+  useEffect(() => auth.subscribe(next => {
+    setStatus(next);
+    if (next.kind !== 'signed-in') setPage('inicio');
+  }), []);
   const toggle = () => {
     const next = !enabled; registry.setEnabled('contactos', next); setEnabled(next);
     if (!next) setPage('inicio');
@@ -60,18 +63,18 @@ export function App() {
       {status.kind === 'loading' && <p role="status">Comprobando sesión…</p>}
       {(status.kind === 'signed-out' || status.kind === 'denied') && <Login hidden={status.kind === 'denied'} />}
       {status.kind === 'denied' && <section className="panel"><h1>Acceso no autorizado</h1><p>La sesión no corresponde a la cuenta permitida.</p><button disabled={closingSession} onClick={closeSession}>Cerrar sesión</button></section>}
-      {loggedIn && <><div className="banner" role="status">El módulo Contactos todavía está en preparación y no guarda datos.</div>
+      {loggedIn && <>
         <div className="session-bar"><span>{status.identity.email ?? 'Cuenta autorizada'}</span> <button disabled={closingSession} onClick={closeSession}>Cerrar sesión</button></div>
         <nav aria-label="Principal"><button aria-current={page === 'inicio' ? 'page' : undefined} onClick={() => setPage('inicio')}>Inicio</button>
           {enabled && <button aria-current={page === 'contactos' ? 'page' : undefined} onClick={() => setPage('contactos')}>Contactos</button>}
         </nav>
         {page === 'inicio' ? <section className="panel"><h1>Núcleo mínimo</h1>
-          <p>Consulta los módulos disponibles y activa Contactos para ver su estado.</p>
+          <p>Consulta los módulos disponibles y activa Contactos para gestionar prospectos.</p>
           <div className="module-row"><div><strong>Contactos y prospectos</strong><small>Contrato v1 · Módulo compilado</small></div>
             <button onClick={toggle} aria-pressed={enabled}>{enabled ? 'Desactivar' : 'Activar'}</button></div>
-        </section> : enabled ? <ContactosPlaceholder/> : null}</>}
+        </section> : enabled && !closingSession ? <Contactos key={status.identity.id} repository={contactos} publish={publish} /> : null}</>}
       {logoutError && <p role="alert" className="error">{logoutError}</p>}
       {!!registry.rejected.length && <div role="alert" className="banner">Módulos rechazados: {registry.rejected.join('; ')}</div>}
-    </main><footer>Etapa de autenticación</footer>
+    </main><footer>CRM Modular</footer>
   </div>;
 }
