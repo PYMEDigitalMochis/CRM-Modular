@@ -1,3 +1,9 @@
+# Candidata v0.4 — bloque unificado de cierre de Fase 1
+
+Base funcional v0.3 aceptada; no sustituye el estado productivo. C2: historial y acciones por contacto (crear/editar, completar al limpiar acción), paginación y reconciliación por UUID, CAS de edición. C3: CSV con protección contra fórmulas, respaldo cifrado AES-GCM/PBKDF2-SHA256, comprobación de relaciones y ensayo administrativo SQL con ROLLBACK, sin restauración automática destructiva. Alcance activos visibles; 20 000 por tabla y 5 MiB por JSON, error explícito, doble lectura no transaccional. La exportación SQL es sensible en claro, solo privada y autorizada. La prueba HTTP negativa P1 sigue bloqueada por falta de segunda identidad real autorizada; no crear cuentas ni cambiar Auth/RLS. Un bloque, una rama, una PR; CI pendiente. No merge, despliegue ni datos reales. D-011 propuesta técnica, no ratificada. Android y recuperación real pendientes.
+
+---
+
 # Estado vigente — CRM-Modular v0.3
 
 ## Cierre funcional C1 — 01/12/2026

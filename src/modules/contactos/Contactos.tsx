@@ -2,6 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 're
 import type { CoreEvent } from '../../core/events/bus';
 import { estados, origenes, validarContacto, type Contacto, type ContactoInput, type ContactosRepository } from './contract';
 import { createContactSave, filtrarContactos } from './workflow';
+import { Seguimiento } from './Seguimiento';
+import { Respaldo } from './Respaldo';
+import type { SeguimientoRepository } from './seguimiento';
 import './contactos.css';
 
 const empty: ContactoInput = {
@@ -11,10 +14,13 @@ const empty: ContactoInput = {
 type LoadState = { kind: 'loading' | 'error' } | { kind: 'ready'; contactos: Contacto[] };
 type Editor = { previous: Contacto | null; input: ContactoInput; operationId?: string };
 
-export function Contactos({ repository, publish }: {
+export function Contactos({ repository, seguimiento, publish }: {
   repository: ContactosRepository;
+  seguimiento: SeguimientoRepository;
   publish: (event: CoreEvent) => void;
 }) {
+  const [detail,setDetail]=useState<Contacto|null>(null);
+  const [backup,setBackup]=useState(false);
   const [list, setList] = useState<LoadState>({ kind: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState('');
@@ -92,6 +98,8 @@ export function Contactos({ repository, publish }: {
     }
   }
 
+  if(detail)return <Seguimiento key={detail.id} contacto={detail} repository={seguimiento} publish={publish} close={()=>{setDetail(null);reload();}}/>;
+  if(backup)return <Respaldo repository={seguimiento} close={()=>{setBackup(false);reload();}}/>;
   const results = list.kind === 'ready' ? filtrarContactos(list.contactos, query, estado) : [];
   return <section className="panel contactos" aria-labelledby="contactos-title">
     <h1 id="contactos-title">Contactos y prospectos</h1>
@@ -124,7 +132,7 @@ export function Contactos({ repository, publish }: {
       {error && <p className="error" role="alert">{error}</p>}
     </form>}
     {list.kind === 'ready' && !editor && <>
-      <button type="button" onClick={() => openEditor(null)}>Nuevo contacto</button>
+      <div className="contactos-actions"><button type="button" onClick={() => openEditor(null)}>Nuevo contacto</button><button type="button" onClick={()=>setBackup(true)}>Exportación y respaldo</button></div>
       {list.contactos.length === 0 ? <p>Aún no hay contactos.</p> : <>
         <div className="contactos-filters">
           <label>Buscar por nombre, empresa, teléfono o correo
@@ -141,7 +149,7 @@ export function Contactos({ repository, publish }: {
         {results.length > 0 && <ul>
           {results.map(contact => <li key={contact.id}>
             <div><strong>{contact.nombre}</strong><span>{contact.empresa && `${contact.empresa} · `}{contact.estado}</span></div>
-            <button type="button" aria-label={`Editar a ${contact.nombre}`} onClick={() => openEditor(contact)}>Editar</button>
+            <div className="contactos-actions"><button type="button" aria-label={`Editar a ${contact.nombre}`} onClick={() => openEditor(contact)}>Editar</button><button type="button" aria-label={`Seguimiento de ${contact.nombre}`} onClick={()=>setDetail(contact)}>Seguimiento</button></div>
           </li>)}
         </ul>}
       </>}

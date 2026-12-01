@@ -98,3 +98,11 @@
 ## Pendientes por decidir
 - Método de generación de PDF para cotizaciones.
 - Estrategia de respaldo y exportación de datos.
+
+
+### D-011 | Exportación y recuperación CRM activos
+- Fecha: 2026-12-01
+- Estado: propuesta
+- Decisión propuesta: CSV explícitamente no cifrado y JSON cifrado AES-GCM con PBKDF2 local; validación estricta de formato, referencias e integridad y ensayo SQL administrativo en tablas vacías, con ROLLBACK por defecto. Sin nuevas dependencias, sin cambios de esquema ni roles. No exportar Auth ni credenciales.
+- Alternativas: dump administrativo integral (no accesible desde la app), restauración automática (requiere RPC/migración y controles adicionales).
+- Consecuencias: alcance activos visibles, no backup de plataforma; límite de 5 MiB y 20 000 filas por tabla, doble lectura sin garantía de snapshot transaccional. Antes de datos comerciales importantes, acreditar recuperación real y custodia segura. No declarar estrategia aceptada hasta ratificación.

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { registry, auth, contactos, publish } from './composition';
+import { registry, auth, contactos, seguimiento, publish } from './composition';
 import type { AuthStatus } from '../core/auth/contract';
 import { Contactos } from '../modules/contactos/Contactos';
 import './styles.css';
@@ -57,7 +57,7 @@ export function App() {
   };
   const loggedIn = status.kind === 'signed-in';
   return <div className="layout">
-    <header><div className="brand">Agencia <span>· Núcleo</span></div><span className="version">Prototipo 0.2</span></header>
+    <header><div className="brand">Agencia <span>· Núcleo</span></div><span className="version">Prototipo 0.4</span></header>
     <main>
       {status.kind === 'unconfigured' && <section className="panel"><h1>Configuración pendiente</h1><p role="alert">El acceso estará disponible cuando se complete la configuración de autenticación de esta versión.</p></section>}
       {status.kind === 'loading' && <p role="status">Comprobando sesión…</p>}
@@ -72,7 +72,7 @@ export function App() {
           <p>Consulta los módulos disponibles y activa Contactos para gestionar prospectos.</p>
           <div className="module-row"><div><strong>Contactos y prospectos</strong><small>Contrato v1 · Módulo compilado</small></div>
             <button onClick={toggle} aria-pressed={enabled}>{enabled ? 'Desactivar' : 'Activar'}</button></div>
-        </section> : enabled && !closingSession ? <Contactos key={status.identity.id} repository={contactos} publish={publish} /> : null}</>}
+        </section> : enabled && !closingSession ? <Contactos key={status.identity.id} repository={contactos} seguimiento={seguimiento} publish={publish} /> : null}</>}
       {logoutError && <p role="alert" className="error">{logoutError}</p>}
       {!!registry.rejected.length && <div role="alert" className="banner">Módulos rechazados: {registry.rejected.join('; ')}</div>}
     </main><footer>CRM Modular</footer>
