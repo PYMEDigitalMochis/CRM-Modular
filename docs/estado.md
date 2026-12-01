@@ -10,6 +10,7 @@
 - **PASS** en Cloud con Node.js 22.23.5: `npm ci`, `npm test` (20/20), `npm run check:boundaries` (19 archivos) y TypeScript/Vite en modo Cloudflare con variables sintéticas de CI.
 - **PASS simulado** en Chromium con perfil Pixel 7 y respuestas HTTP interceptadas: error y reintento de listado, vacío, validación, creación con doble pulsación, búsqueda y filtro, edición, nueva lectura, activación y desactivación, cierre de sesión y ancho móvil. Las pruebas unitarias verifican que una respuesta tardía tras cerrar sesión se descarte.
 - ARCANUM v2.1 devolvió HTTP 403 en esta instancia. Se aplicaron sus reglas recogidas en `AGENTS.md` y el issue, junto con D-001 a D-010. Se conservó la aceptación declarada de Auth v0.2.
+- **PR BLOQUEADO en Cloud.** GitHub aceptó el push de la rama, pero el proxy devolvió HTTP 403 a la API GraphQL al intentar crear el borrador. [Comparar con main y abrir PR](https://github.com/PYMEDigitalMochis/CRM-Modular/compare/main...feat/c1-contactos?expand=1).
 - Próxima compuerta tras la revisión: validar persistencia en Supabase autorizado y uso físico en Android v0.3. La prueba HTTP negativa con segunda cuenta autenticada excluida continúa pendiente. Fase 1 sigue abierta.
 
 ## Estado actual
