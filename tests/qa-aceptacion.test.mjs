@@ -31,3 +31,15 @@ test('QA tras respuesta incierta conserva identificadores y marca fallo',async()
  const out=await runQA(m.c,m.i,()=>{},r,()=>{},new AbortController().signal);
  assert.equal(out.status,'FAIL');assert.equal(out.mutationsPossible,true);assert.equal(out.interactionId,id);assert.equal(out.physicalConfirmed,false);
 });
+
+test('QA no exporta snapshot con registro inesperado',async()=>{
+ const m=mock(),original=m.i.snapshot;let n=0;
+ m.i.snapshot=async()=>{const s=await original();if(++n===2)s.contactos.push({...s.contactos[0],id:crypto.randomUUID()});return s;};
+ const r=await runQA(m.c,m.i,()=>{},newReport(),()=>{},new AbortController().signal);
+ assert.equal(r.status,'FAIL');assert.equal(r.sqlSha256,undefined);assert.equal(r.tests.at(-1).name,'Relectura persistente y relación exacta');assert.equal(r.tests.at(-1).pass,false);
+});
+test('QA con pérdida de diario antes de primera escritura conserva seguridad',async()=>{
+ const m=mock();let n=0;
+ const r=await runQA(m.c,m.i,()=>{},newReport(),()=>{if(++n===3)throw Error('disk');},new AbortController().signal);
+ assert.equal(r.status,'FAIL');assert.equal(m.writes(),0);
+});
