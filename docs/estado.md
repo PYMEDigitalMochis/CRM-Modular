@@ -1,3 +1,18 @@
+# Estado vigente — CRM-Modular v0.4 + QA reutilizable
+Fecha: 2026-12-02. D-001–D-011 vigentes. P1 implementación técnica y P2 regresiones VERIFICADAS; Fase 1 ABIERTA por aceptación física y recuperación/limpieza del fixture.
+
+- [PR #5](https://github.com/PYMEDigitalMochis/CRM-Modular/pull/5) fusionada en 4c495352f8f26ee536879a1324e22b9eccaf3240, HEAD exacto 806f72be4b83309bcd9d6efada388bd3b1681d7f; comparación posterior sin diferencias de archivos. Asistente Contactos → QA de aceptación: diez controles bajo sesión del titular, base activa vacía, consentimiento, Web Locks, diario previo a escritura, UUID exactos, relectura, CSV, cifrado y recuperación local, rechazo de alteración y clave errónea, hash SQL ROLLBACK. Informe sin credenciales ni filas comerciales. No cambia Auth/RLS/esquema/dependencias. No elimina físicamente desde cliente. No equivale a aceptación física ni a ejecución del SQL generado.
+- FALL: CI inicial 46902064031 46/47; comparación de snapshot no canonizado en roundtrip; se normalizó con validarSnapshot y se añadió diagnóstico del control fallido. [CI corregida](https://github.com/PYMEDigitalMochis/CRM-Modular/actions/runs/46902548539/job/143535807262): 47/47 PASS (40 previas + siete regresiones nuevas), 26 archivos, cero infracciones y build correcto. No ocultar primer fallo.
+- Respaldo Git previo [backup/pre-qa-aceptacion-v0.4-20261202](https://github.com/PYMEDigitalMochis/CRM-Modular/tree/backup/pre-qa-aceptacion-v0.4-20261202), idéntico a main 3a90f98ed1bef6516265fdd15527b3c480c862c0 antes de merge. Worker versión 7 81755613-d1a0-4ed3-9636-12d1bcccf5c4 recuperable. Cuota Cloudflare Builds no agotada, renovación 31/12/2026; minutos exactos ND. SQL previo: contactos 0, interacciones 0, Auth 1, autorizadas 1. Sin escrituras de datos, claves ni nuevos servicios contratados.
+- Build automático 5fca2b5d-b7f5-4a67-8987-1db05bd2f822, commit exacto 4c495352, stopped/success 14:29:36 UTC. Logs 47/47 PASS, 26 archivos, build/deploy PASS; versión activa eb1b3df7-3a53-4d5e-94a5-2a52bf873ad4 al 100%, despliegue e0e71cde-4ee7-4d8d-9d77-f78906ffde95. Firecrawl HTTPS 200 sin caché, formulario privado, JS index-BHN5F5Ao.js y CSS index-d2JuEv10.css coinciden con build. 1 crédito incluido, saldo observado previo 878, sin gasto contratado. No autenticación real por el conector.
+- QA HTTP anterior 10/10 PASS y baja administrativa verificada: [evidencia PR #4](https://github.com/PYMEDigitalMochis/CRM-Modular/pull/4#issuecomment-7344176275); [informe original en Biblioteca](https://chatgpt.com/library?file_id=libfile_01cfd92f7d38819185e0a102fd25dcb6). El riesgo residual access JWT tras revocación sigue documentado.
+- Único paso físico: titular entra a [CRM](https://crm-modular-pyme.pymedigital.workers.dev/), Contactos → QA de aceptación, ejecuta una vez, verifica visualización/recarga/nueva sesión y descarga informe JSON. Adjuntar solo informe, sin credenciales. Después reconciliar UUID y contenido, limpiar exactamente, verificar recuperación sintética y dictamen Fase 1. No repetir QA sin resolver diario, no usar datos comerciales ni iniciar Fase 2. [Guía](https://github.com/PYMEDigitalMochis/CRM-Modular/blob/main/docs/qa-aceptacion.md).
+- RES: GitHub y Biblioteca (informe original); bitácora Notion existente localizada; Dropbox sin carpeta específica ni destino exacto autorizado. No se afirma copia integral externa del repositorio.
+
+---
+
+## Histórico anterior (no prevalece)
+
 # Estado vigente — CRM-Modular v0.4: integración y publicación
 Fecha: 2026-12-02. D-011 ratificada. Fase 1 ABIERTA; v0.4 integrada y publicada al 100%; aceptación Android pendiente.
 
