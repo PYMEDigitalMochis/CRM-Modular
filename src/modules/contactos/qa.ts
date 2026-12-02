@@ -2,7 +2,7 @@ import type {Contacto, ContactoInput, ContactosRepository} from './contract.ts';
 import type {Interaccion, InteraccionInput, SeguimientoRepository, Snapshot} from './seguimiento.ts';
 import type {CoreEvent} from '../../core/events/bus.ts';
 import {createContactSave, filtrarContactos} from './workflow.ts';
-import {csv,cifrar,descifrar,sqlEnsayo} from './respaldo.ts';
+import {csv,cifrar,descifrar,sqlEnsayo,validarSnapshot} from './respaldo.ts';
 
 export type QAReport = {
  format:'CRM-QA-ACEPTACION-1'; start:string; end:string|null;
@@ -74,7 +74,7 @@ export async function runQA(c:ContactosRepository,i:SeguimientoRepository,publis
    check((await i.list(report.contactId,signal)).length===1);
    report.snapshotGeneratedAt=s.generado_en;
   });
-  check(s);const snapshot:Snapshot=s;
+  check(s);const snapshot:Snapshot=validarSnapshot(s);
   // Solo los fixtures comprobados; no descargar ni incluir datos de terceros en informes.
   await step('CSV de ambas entidades y protección de fórmulas',async()=>{
    const a=csv(snapshot.contactos,ccols),b=csv(snapshot.interacciones,icols);
