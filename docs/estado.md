@@ -1,3 +1,16 @@
+# Estado vigente — CRM-Modular v0.4: integración y publicación
+Fecha: 2026-12-02. D-011 ratificada. Fase 1 ABIERTA; candidata integrada; despliegue en ejecución al corte.
+
+- QA HTTP real 10/10 PASS, 10:47:16.908–10:47:20.770 UTC. SQL de rol authenticated con identidad excluida simulada: SELECT/UPDATE cero filas, DELETE denegado, RLS activa; fixtures intactos y dos INSERT denegados ausentes. Limpieza transaccional exacta y baja Auth por titular corroboradas: Auth 1, autorizada existente 1, temporal 0, sesiones temporales 0, contactos 0, interacciones 0. No se reensayó access JWT tras revocación; RLS excluye identidad. Logs agregados, sin requestId individual. [Evidencia](https://github.com/PYMEDigitalMochis/CRM-Modular/pull/4#issuecomment-7344176275).
+- CI 40/40, 24 archivos sin infracciones y build PASS revalidados por log original; código idéntico entre ba63f888 y 8bda0be. Main divergió exclusivamente en AGENTS.md y SECURITY.md; se preservaron mediante merge. PR #4 fusionada en bceeb06583bbe03e376d85959555e2bcaabb375e, con HEAD esperado exacto. Comparación posterior con candidata: solo esos dos documentos.
+- Respaldo Git v0.3 9064fd3 disponible, Cloudflare Worker 6 826268e9-a544-45aa-82b8-57f64bdfe95c recuperable y aún activo al corte. Builds límite no alcanzado, renovación 31/12/2026; esquema oficial de API indica ambos valores solo en planes no pagados. Minutos exactos desconocidos, billing:read no concedido. Repositorio público, runner estándar, activos estáticos. Sin nuevas suscripciones ni gastos contratados.
+- Build automático d93f86c1-3699-4209-8adb-c254915ab530, commit exacto de merge, estado running, resultado pendiente. Verificar outcome y versión activa antes de aceptación Android. No repetir build ni iniciar Fase 2.
+- Pendiente: comprobación despliegue, aceptación Android consolidada (C1 regresión, historial/acciones, CSV, respaldo cifrado/errores y recuperación sintética según D-011), limpieza y dictamen final. No usar datos comerciales aún. RES GitHub; otros destinos pendientes.
+
+---
+
+## Histórico anterior (no prevalece sobre este corte)
+
 # Corte vigente de candidata v0.4 — D-011 ratificada
 
 El titular ratificó D-011 y autorizó alta, prueba, revocación y eliminación exacta de cuenta temporal excluida e integración/publicación v0.4, condicionadas a seguridad verificada, respaldo recuperable y costo adicional cero. Autorización recibida; ejecución condicionada aún no satisfecha. Conector Supabase sin administración Auth; no hay sesión de Supabase en los perfiles de navegador consultados; TinyFish Agent/Browser tiene consumo monetario, saldo gratuito no acreditado. No extraer claves administrativas, no escribir auth.users por SQL ni habilitar registro público. Prueba HTTP real sigue bloqueada; no fusionar ni publicar. Candidata funcional ba63f888, CI 40/40 y recuperación SQL sintética con rollback acreditadas. Respaldo Git v0.3 y Worker 6 preservados. Fase 1 ABIERTA.
