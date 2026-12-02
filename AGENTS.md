@@ -44,3 +44,15 @@ La selección debe incluir alternativa de menor consumo, criterio de escalamient
 
 ## Fase 1 y decisiones aún abiertas
 Criterios funcionales: crear, editar, buscar y seguir prospectos desde Android; estados controlados, datos persistentes y exportables. La estrategia de exportación/respaldo y el PDF de cotizaciones permanecen pendientes de decisión: no inventarlos ni declararlos aprobados.
+
+## ARCANUM — Code review guidance (v1.0)
+
+These rules supplement, rather than replace, existing project instructions and approved decisions. Apply the current repository policy. Do not expand permissions or scope. Budget: MXN 0 additional unless explicitly authorized. Android is the default acceptance target where applicable.
+
+Review the changed lines and affected contracts. Report only actionable defects introduced or materially exposed by the change; cite file/line, impact, evidence or reproduction, and a safe correction. Prioritize security, data integrity, functional regressions and misleading acceptance claims. Do not report speculative issues as confirmed or duplicate existing findings. Mechanical formatting belongs in existing checks. Do not execute, merge, deploy, or consume paid resources merely because a review rule exists. Preserve prior work and distinguish static review, simulated tests and actual execution.
+
+### Repository-specific review rules
+
+- Preserve the single-user architecture and module boundaries; flag changes that bypass the core contracts or introduce unapproved multi-user or multi-agency functionality.
+- Every change to contacts, interactions or authentication must preserve server-side authorization; UI filtering or a client UUID is not a substitute for RLS.
+- For relevant changes require regression coverage using the existing tests, boundary checks and build. Do not equate synthetic build or SQL checks with actual authenticated Android or HTTP acceptance.
