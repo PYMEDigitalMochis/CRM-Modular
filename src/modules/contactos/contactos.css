@@ -22,3 +22,8 @@
   .contactos-filters { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: end; }
 }
 .contactos-field label { margin: 0; }
+
+.contactos li { flex-wrap: wrap; }
+.contactos li > div { min-width: 0; }
+.contactos input[type=checkbox] { width: auto; min-height: 0; padding: 0; accent-color: #2360a4; }
+.contactos input[type=file] { max-width: 100%; }
