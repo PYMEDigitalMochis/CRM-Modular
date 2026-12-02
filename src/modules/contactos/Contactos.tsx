@@ -4,7 +4,7 @@ import { estados, origenes, validarContacto, type Contacto, type ContactoInput, 
 import { createContactSave, filtrarContactos } from './workflow';
 import { Seguimiento } from './Seguimiento';
 import { Respaldo } from './Respaldo';
-import { QA } from './QA';
+import { QA } from './QAAceptacion';
 import type { SeguimientoRepository } from './seguimiento';
 import './contactos.css';
 
