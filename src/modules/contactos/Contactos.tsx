@@ -4,6 +4,7 @@ import { estados, origenes, validarContacto, type Contacto, type ContactoInput, 
 import { createContactSave, filtrarContactos } from './workflow';
 import { Seguimiento } from './Seguimiento';
 import { Respaldo } from './Respaldo';
+import { QA } from './QAAceptacion';
 import type { SeguimientoRepository } from './seguimiento';
 import './contactos.css';
 
@@ -21,6 +22,7 @@ export function Contactos({ repository, seguimiento, publish }: {
 }) {
   const [detail,setDetail]=useState<Contacto|null>(null);
   const [backup,setBackup]=useState(false);
+  const [qa,setQA]=useState(false);
   const [list, setList] = useState<LoadState>({ kind: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState('');
@@ -99,6 +101,7 @@ export function Contactos({ repository, seguimiento, publish }: {
   }
 
   if(detail)return <Seguimiento key={detail.id} contacto={detail} repository={seguimiento} publish={publish} close={()=>{setDetail(null);reload();}}/>;
+  if(qa)return <QA repository={repository} seguimiento={seguimiento} publish={publish} close={()=>{setQA(false);reload();}}/>;
   if(backup)return <Respaldo repository={seguimiento} close={()=>{setBackup(false);reload();}}/>;
   const results = list.kind === 'ready' ? filtrarContactos(list.contactos, query, estado) : [];
   return <section className="panel contactos" aria-labelledby="contactos-title">
@@ -132,7 +135,7 @@ export function Contactos({ repository, seguimiento, publish }: {
       {error && <p className="error" role="alert">{error}</p>}
     </form>}
     {list.kind === 'ready' && !editor && <>
-      <div className="contactos-actions"><button type="button" onClick={() => openEditor(null)}>Nuevo contacto</button><button type="button" onClick={()=>setBackup(true)}>Exportación y respaldo</button></div>
+      <div className="contactos-actions"><button type="button" onClick={() => openEditor(null)}>Nuevo contacto</button><button type="button" onClick={()=>setBackup(true)}>Exportación y respaldo</button><button type="button" onClick={()=>setQA(true)}>QA de aceptación</button></div>
       {list.contactos.length === 0 ? <p>Aún no hay contactos.</p> : <>
         <div className="contactos-filters">
           <label>Buscar por nombre, empresa, teléfono o correo
