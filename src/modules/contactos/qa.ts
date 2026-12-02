@@ -1,5 +1,5 @@
-import type {ContactoInput, ContactosRepository} from './contract.ts';
-import type {InteraccionInput, SeguimientoRepository} from './seguimiento.ts';
+import type {Contacto, ContactoInput, ContactosRepository} from './contract.ts';
+import type {Interaccion, InteraccionInput, SeguimientoRepository, Snapshot} from './seguimiento.ts';
 import type {CoreEvent} from '../../core/events/bus.ts';
 import {createContactSave, filtrarContactos} from './workflow.ts';
 import {csv,cifrar,descifrar,sqlEnsayo} from './respaldo.ts';
@@ -42,30 +42,31 @@ export async function runQA(c:ContactosRepository,i:SeguimientoRepository,publis
   record();
   await step('Base activa vacía',()=>assertEmpty(c,i,signal));
   report.mutationsPossible=true;record(); // conservar UUID antes de cualquier escritura
-  const created=await save(initial,null,signal,report.contactId);
-  await step('Crear contacto exacto',async()=>{check(created?.id===report.contactId&&created.nombre===report.label&&created.estado==='nuevo');});
-  check(created);
-  const changed=await save(edited,created,signal);
+  let created:Contacto|undefined;
+  await step('Crear contacto exacto',async()=>{created=await save(initial,null,signal,report.contactId);check(created?.id===report.contactId&&created.nombre===report.label&&created.estado==='nuevo');});
   await step('Editar y filtrar contacto',async()=>{
+   check(created);const changed=await save(edited,created,signal);
    check(changed?.id===report.contactId&&changed.estado==='contactado');
    const rows=await c.list(signal);
    check(rows.length===1&&filtrarContactos(rows,report.label,'contactado')[0]?.id===report.contactId);
    check(filtrarContactos(rows,report.label,'nuevo').length===0);
   });
   const input:InteraccionInput={contacto_id:report.contactId,tipo:'mensaje',resumen:report.label,fecha:new Date().toISOString(),proxima_accion:'Llamar QA',fecha_proxima_accion:new Date().toISOString().slice(0,10)};
-  const interaction=await i.create(input,report.interactionId,signal);
+  let interaction:Interaccion|undefined;
   await step('Crear interacción y próxima acción',async()=>{
+   interaction=await i.create(input,report.interactionId,signal);
    check(interaction.id===report.interactionId&&interaction.contacto_id===report.contactId&&interaction.proxima_accion==='Llamar QA');
    const rows=await i.list(report.contactId,signal);
    check(rows.length===1&&rows[0].id===report.interactionId&&rows[0].fecha_proxima_accion===input.fecha_proxima_accion);
   });
   const completed:InteraccionInput={...input,resumen:report.label+' completada',proxima_accion:null,fecha_proxima_accion:null};
   await step('Editar interacción y completar acción',async()=>{
-   const row=await i.update(interaction,completed,signal);
+   check(interaction);const row=await i.update(interaction,completed,signal);
    check(row.id===report.interactionId&&row.resumen===completed.resumen&&row.proxima_accion===null&&row.fecha_proxima_accion===null);
   });
-  const s=await i.snapshot(signal);
+  let s:Snapshot|undefined;
   await step('Relectura persistente y relación exacta',async()=>{
+   s=await i.snapshot(signal);
    check(s.contactos.length===1&&s.interacciones.length===1);
    const a=s.contactos[0],b=s.interacciones[0];
    check(a.id===report.contactId&&Object.entries(edited).every(([k,v])=>a[k as keyof ContactoInput]===v));
@@ -73,16 +74,17 @@ export async function runQA(c:ContactosRepository,i:SeguimientoRepository,publis
    check((await i.list(report.contactId,signal)).length===1);
    report.snapshotGeneratedAt=s.generado_en;
   });
+  check(s);const snapshot:Snapshot=s;
   // Solo los fixtures comprobados; no descargar ni incluir datos de terceros en informes.
   await step('CSV de ambas entidades y protección de fórmulas',async()=>{
-   const a=csv(s.contactos,ccols),b=csv(s.interacciones,icols);
+   const a=csv(snapshot.contactos,ccols),b=csv(snapshot.interacciones,icols);
    check(a.includes(report.contactId)&&a.includes("'=1+1")&&b.includes(report.interactionId)&&b.includes(report.contactId));
   });
   const password=crypto.randomUUID()+crypto.randomUUID();
   let cipher='';
   await step('Cifrado y recuperación íntegra local',async()=>{
-   cipher=await cifrar(s,password);check(!cipher.includes(report.label));
-   check(JSON.stringify(await descifrar(cipher,password))===JSON.stringify(s));
+   cipher=await cifrar(snapshot,password);check(!cipher.includes(report.label));
+   check(JSON.stringify(await descifrar(cipher,password))===JSON.stringify(snapshot));
   });
   await step('Contraseña incorrecta y alteración rechazadas',async()=>{
    await rejects(()=>descifrar(cipher,password+'x'));
