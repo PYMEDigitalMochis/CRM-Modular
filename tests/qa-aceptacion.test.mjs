@@ -10,7 +10,7 @@ function mock(){let contacts=[],interactions=[],writes=0;const copy=x=>structure
 test('QA integral: diez controles, UUID previos a escrituras, no secretos ni confirmación física',async()=>{
  const m=mock(),r=newReport(),records=[],events=[];
  const result=await runQA(m.c,m.i,e=>events.push(e),r,x=>records.push(structuredClone(x)),new AbortController().signal);
- assert.equal(result.status,'PASS');assert.equal(result.tests.length,10);assert.ok(result.tests.every(t=>t.pass));assert.equal(m.writes(),4);assert.equal(events.length,2);assert.equal(result.physicalConfirmed,false);assert.match(result.sqlSha256,/^[0-9a-f]{64}$/);assert.ok(records.some(x=>x.mutationsPossible&&x.tests.length===1));assert.ok(!JSON.stringify(result).includes('password'));
+ assert.equal(result.status,'PASS',JSON.stringify(result.tests));assert.equal(result.tests.length,10);assert.ok(result.tests.every(t=>t.pass));assert.equal(m.writes(),4);assert.equal(events.length,2);assert.equal(result.physicalConfirmed,false);assert.match(result.sqlSha256,/^[0-9a-f]{64}$/);assert.ok(records.some(x=>x.mutationsPossible&&x.tests.length===1));assert.ok(!JSON.stringify(result).includes('password'));
 });
 test('QA con base no vacía falla sin escrituras',async()=>{
  const m=mock();m.i.snapshot=async()=>({contactos:[{}],interacciones:[]});
