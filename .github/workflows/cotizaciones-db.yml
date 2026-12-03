@@ -26,21 +26,27 @@ jobs:
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
-    env:
-      PG_CONTAINER: ${{ job.services.postgres.id }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Instalar esquema sintético y candidato
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
           for sql in supabase/tests/p2_bootstrap.sql supabase/migrations/20261125_crm_fase1_acceso_cerrado.sql supabase/candidates/fase2_cotizaciones.sql; do
             docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d crm_qa < "$sql"
           done
       - name: Seguridad, integridad, estado e idempotencia
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
         run: docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d crm_qa < supabase/tests/p2.sql
       - name: Concurrencia en conexiones independientes
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
         run: bash supabase/tests/p2_concurrency.sh
       - name: Recuperación y hash independiente
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
         run: bash supabase/tests/p2_recovery.sh
