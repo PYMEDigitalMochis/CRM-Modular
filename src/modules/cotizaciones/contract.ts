@@ -32,3 +32,23 @@ export interface Cotizacion extends BorradorCotizacion {
 export interface CotizacionPdfPort {
   generar(cotizacion: Cotizacion): Promise<Uint8Array>;
 }
+
+export interface ServicioPersistido extends Servicio {
+  readonly revision: number;
+  readonly actualizado_en: string;
+}
+export interface CotizacionPersistida extends Cotizacion {
+  readonly revision: number;
+}
+export type CotizacionResumen = Omit<CotizacionPersistida, 'lineas' | 'notas'>;
+export type AccionCotizacion = 'servicio.crear' | 'servicio.editar' | 'cotizacion.crear' | 'cotizacion.editar' | 'cotizacion.estado' | 'cotizacion.archivar';
+export interface ReciboOperacion {
+  readonly operacion_id: string;
+  readonly accion: AccionCotizacion;
+  readonly id: string;
+  readonly revision: number;
+  readonly numero?: string;
+  readonly estado?: EstadoCotizacion;
+  readonly archivada?: boolean;
+  readonly total_centavos?: number;
+}

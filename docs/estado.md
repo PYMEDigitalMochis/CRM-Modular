@@ -1,8 +1,8 @@
 # Estado vigente — Fase 2 P2 · persistencia candidata
-Fecha 2026-12-02 America/Mazatlan. Fase 1 CERRADA, main 3625f447 intacta. P1 verificado según evidencia previa. P2 SQL candidato y pruebas de PostgreSQL aislado implementados, ejecución CI pendiente. Sin aplicar migración al proyecto alojado.
+Fecha 2026-12-02 America/Mazatlan. Fase 1 CERRADA, main 3625f447 intacta. P1 verificado según evidencia previa. P2 SQL candidato, puerto/adaptador y pruebas de PostgreSQL aislado y transporte simulado implementados, ejecución CI pendiente. Sin aplicar migración al proyecto alojado.
 - Tablas servicio, cotizacion, cotizacion_linea; FK de propietario compuestas, RLS para lecturas, DML directo revocado, RPC público invoker y escritor privado definer con auth.uid y bloqueo por propietario. Centavos bigint, contador transaccional, revisión CAS, recibos idempotentes por operación y huella. Archivo lógico de borradores y líneas sustituidas; no reabrir ni editar emitidas.
 - Pruebas efímeras preparadas: roles/identidades simuladas, controles negativos, totales, estados, reintentos, rollback, conexiones concurrentes, pg_dump/restore y huella de cinco tablas; no HTTP Supabase ni QA Android. El contenedor de chat carece de PostgreSQL/CLI y DNS externo; candidato fuera de migrations hasta promoción autorizada. CI estándar público PostgreSQL 17, sin secretos reales ni despliegue.
-- Pendientes: resultado CI, puerto/adaptador, P3 UI/PDF/respaldo, verificación REST real, migración autorizada. D-012 sigue propuesta. Cuotas exactas ND, cero nuevos servicios. RES GitHub rama candidata; Notion por actualizar, Dropbox pendiente.
+- Pendientes: resultado CI, P3 UI/PDF/respaldo, verificación REST real, migración autorizada. D-012 sigue propuesta. Cuotas exactas ND, cero nuevos servicios. RES GitHub rama candidata; Notion por actualizar, Dropbox pendiente.
 
 ---
 

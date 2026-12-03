@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-: "{PG_CONTAINER:?}"
+: "${PG_CONTAINER:?}"
 psql_run() { docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -qAt -U postgres -d crm_qa "$@"; }
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-: "{PG_CONTAINER:?}"
+: "${PG_CONTAINER:?}"
 # Dump y recuperación exclusivamente de la base efímera de CI, no del proyecto alojado.
 docker exec "$PG_CONTAINER" createdb -U postgres crm_restore
 docker exec "$PG_CONTAINER" pg_dump -U postgres -Fc crm_qa | docker exec -i "$PG_CONTAINER" pg_restore -U postgres --exit-on-error -d crm_restore
