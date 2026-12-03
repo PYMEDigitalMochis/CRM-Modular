@@ -1,3 +1,17 @@
+# Estado vigente — CRM-Modular v0.4 · CIC aceptación y recuperación
+Fecha: 2026-12-02 (America/Mazatlan). D-001–D-011 vigentes; ARCANUM v2.2 canónico consultado. Fase 1 ABIERTA únicamente en su cierre administrativo: aceptación y recuperación verificadas, limpieza definitiva exacta pendiente de autorización específica.
+
+- Aceptación del titular: informe CRM-QA-ACEPTACION-1, 10/10 PASS, 15:04:43.394–15:04:48.629 UTC, physicalConfirmed=true (declaración, no instrumentación independiente). Original de 1364 bytes, SHA-256 06e22da3cfacbae984c879a57e5256bb74914e2f9ab1858d5a6a7f7490029b9a. Sin publicar UUID de fixtures ni credenciales.
+- PostgreSQL real: 1 contacto y 1 interacción, ambos únicos y sintéticos, coincidencia exacta con los UUID, campos esperados, relación y propietario autorizado; Auth 1, autorizada 1. Restricción contacto_estado_check confirma los cinco estados acordados. QA HTTP 10/10, baja temporal previa y CI 47/47, 26 archivos sin infracciones, ya acreditados; no se repitieron.
+- SHA-256 SQL reconstruido con el snapshot persistido, fecha de generación informada y plantilla sqlEnsayo del código vigente: c04c9a05751cf25b0f8c9af20eecc51548a0e612350d63fd74bae8350532fcf3, coincidencia exacta. Ensayo PostgreSQL del cuerpo de recuperación original bajo bloqueos, comprobación previa de igualdad JSON de ambos fixtures, eliminación temporal exacta, reinserción y comprobación de campos/propietario/relación, subtransacción con reversión obligatoria y ROLLBACK externo: resultado recuperacion_y_reversion_verificadas=true, 1/1. Consulta independiente posterior: 1/1, Auth 1, autorizada 1, fixture_intacto=1. Sin eliminación definitiva, cambios de esquema/RLS/Auth ni restauración persistente. Sin triggers de usuario ni FK entrantes adicionales en las dos tablas al revisar. No es dump de plataforma.
+- Observación: las marcas de tiempo de cliente/servidor no son monotónicas (una creación posterior al generado_en declarado); posible diferencia de relojes, causa no acreditada. No impidió reconstrucción exacta ni recuperación. Registrar para revisión antes de exigir orden temporal estricto. No modificar el código por hipótesis.
+- Puerta residual: autorización explícita para eliminar únicamente los dos fixtures de aceptación previamente identificados (el consentimiento de ejecución QA y la autorización histórica de cuenta temporal no acreditan por sí solos borrado definitivo de estos registros). Tras autorización, revalidar guardas y hash, eliminar interacción y contacto en una transacción, comprobar 0/0 y Auth/autorizadas 1/1, cerrar y persistir. No repetir prueba física, CI o HTTP; no iniciar Fase 2 ni datos comerciales hasta cierre. Diario local solo tras ausencia confirmada.
+- RES: informe original localizado en Biblioteca privada existente, no duplicar. Notion en bitácora transversal existente. Dropbox pendiente de destino específico autorizado. No se afirma respaldo integral ni custodia externa completa. Cuotas exactas no observadas en este ciclo; sin nuevos servicios, compilaciones o gasto contratado. Cambio documental con [skip ci].
+
+---
+
+## Histórico anterior (no prevalece)
+
 # Estado vigente — CRM-Modular v0.4 + QA reutilizable
 Fecha: 2026-12-02. D-001–D-011 vigentes. P1 implementación técnica y P2 regresiones VERIFICADAS; Fase 1 ABIERTA por aceptación física y recuperación/limpieza del fixture.
 
