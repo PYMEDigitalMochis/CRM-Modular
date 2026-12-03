@@ -1,3 +1,14 @@
+# Estado vigente — Fase 2 P1 · Cotizaciones y catálogo
+Fecha: 2026-12-02 America/Mazatlan. Fase 1 CERRADA en main 3625f447; producción v0.4 sin cambios. Titular autorizó avanzar a Fase 2. Rama feat/fase2-cotizaciones, P1 dominio implementado y verificado localmente: 14/14 pruebas y TypeScript estricto aislado (Node 22.16.0, TS 5.8.3). No CI, persistencia, interfaz ni PDF real acreditados. Sin dependencias nuevas ni gastos contratados.
+- Contrato dominio con cuatro servicios sin precios inventados, centavos MXN exactos, snapshots de conceptos, validación y estados cerrados. Límites provisionales y sin cálculo fiscal; no emitir cotizaciones comerciales.
+- D-012 propuesta PDF local pdf-lib MIT, verificación oficial y alternativas en docs/fase2_cotizaciones.md; versión, fuentes y dependencias pendientes. No ratificada ni instalada.
+- Próximo: P2 persistencia/RLS y pruebas transaccionales aisladas; P3 UI/PDF/respaldo; P4 integración y aceptación Android. Sin migración, merge ni deploy. Cuotas ND. Fase 1 permanece cerrada.
+- RES: rama GitHub candidata. Dropbox pendiente de destino específico; custodia integral no acreditada.
+
+---
+
+## Histórico anterior (Fase 1 cerrada)
+
 # Estado vigente — CRM-Modular v0.4 · Fase 1 CERRADA
 Fecha del expediente: 2026-12-02. D-001–D-011 vigentes. CIC: cierre técnico y administrativo de Fase 1 VERIFICADO, alcance núcleo y Contactos/prospectos de propietario único. No equivale a certificación multiagencia, auditoría universal ni backup integral de plataforma.
 
