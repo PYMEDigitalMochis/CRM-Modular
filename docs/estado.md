@@ -1,3 +1,18 @@
+# Estado vigente — CRM-Modular v0.4 · Fase 1 CERRADA
+Fecha del expediente: 2026-12-02. D-001–D-011 vigentes. CIC: cierre técnico y administrativo de Fase 1 VERIFICADO, alcance núcleo y Contactos/prospectos de propietario único. No equivale a certificación multiagencia, auditoría universal ni backup integral de plataforma.
+
+- Autorización expresa del titular: eliminación definitiva exclusivamente de los dos registros sintéticos del informe CRM_QA_ACEPTACION_resultado.json, con guardas transaccionales, verificación posterior y cierre Fase 1. Informe original releído: 10/10 PASS y physicalConfirmed=true (declaración del titular).
+- PostgreSQL real: preflight 1 contacto, 1 interacción, Auth 1, autorizada 1, coincidencia exacta de pareja/propietario 1, triggers de usuario 0 y FK adicionales entrantes 0. Generador SQL vigente blob 1842b304bbc3cd6869b7ca18626444c99827f35e. En transacción con bloqueos de tablas, se revalidó SHA-256 c04c9a05751cf25b0f8c9af20eecc51548a0e612350d63fd74bae8350532fcf3, igualdad JSON completa de fixtures, propietario, relaciones, unicidad, ausencia de dependencias inesperadas; DELETE por UUID exacto primero interacción y después contacto, ROW_COUNT=1 cada uno, guardas de recuentos finales y COMMIT exitoso. Cero datos comerciales afectados. No publicar UUID ni credenciales.
+- Consulta independiente posterior al COMMIT: contactos 0, interacciones 0, Auth 1, autorizadas existentes 1, autorizadas 1, fixture_contacto 0, fixture_interaccion 0, tablas con RLS 3. No se modificó esquema, Auth, RLS, permisos, código funcional o infraestructura.
+- Criterios acreditados: CI 47/47 y 26 archivos sin infracciones; HTTP 10/10 y baja de cuenta temporal; aceptación 10/10; Android declarado; cinco estados permitidos mediante restricción SQL; CSV y respaldo cifrado en memoria; reconstrucción SQL con hash exacto; recuperación administrativa sintética real con reversión; limpieza definitiva verificada. Reutilizar evidencia, no sumar suites como porcentaje de cobertura ni declarar restauración persistente de datos comerciales.
+- Riesgos residuales conocidos: marcas temporales no monotónicas (causa ND), access JWT hasta expiración con exclusión RLS, límites D-011 (activos visibles, 5 MiB, 20000/tabla, no instantánea transaccional ni dump Auth). No bloquean este cierre acotado; revisar cuando corresponda. Diario local de QA en Android: ausencia de fixtures confirmada, se habilita su reinicio según guía; no se ha manipulado el dispositivo.
+- RES: informe privado existente en Biblioteca; historial Git conservado. Notion bitácora transversal existente; Dropbox sin destino específico confirmado (RES PARCIAL, no certificación de custodia integral). Antes de datos comerciales importantes, establecer custodia segura conforme D-011. Sin nuevos servicios contratados ni nuevos builds solicitados; cuota exacta ND; gasto adicional contratado $0 MXN. Cambio documental [skip ci].
+- Siguiente hito: Fase 2 Cotizaciones y catálogo de servicios; iniciar únicamente como nuevo alcance, resolver decisión pendiente del método PDF. No iniciada en este cierre.
+
+---
+
+## Histórico anterior (no prevalece)
+
 # Estado vigente — CRM-Modular v0.4 · CIC aceptación y recuperación
 Fecha: 2026-12-02 (America/Mazatlan). D-001–D-011 vigentes; ARCANUM v2.2 canónico consultado. Fase 1 ABIERTA únicamente en su cierre administrativo: aceptación y recuperación verificadas, limpieza definitiva exacta pendiente de autorización específica.
 
