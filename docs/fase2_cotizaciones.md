@@ -1,11 +1,11 @@
-# Fase 2 — Cotizaciones y catálogo · checkpoint P1
+# Fase 2 — Cotizaciones y catálogo · P2 candidato verificado
 
 Objetivo de la visión: generar cotizaciones en PDF por servicio. Alcance inicial propietario único, online, Android, costo adicional cero. Base estable: 3625f4475b417d197f4d8c56ce24e44825e94827; D-001–D-011 vigentes. Rama aislada feat/fase2-cotizaciones. No modifica el núcleo, Contactos ni producción.
 
 ## P1 — dominio
 Implementados contratos tipados y lógica de catálogo, borrador, cálculo exacto y transición de estados. Cuatro nombres de servicio según visión; precio sin definir (null) distinto de cero explícito. Importes enteros en centavos MXN; límites provisionales: 1–50 conceptos, 1–1000 unidades enteras por concepto y total máximo 9 999 999 999 centavos. Precio/descripción y nombre del cliente se conservan como snapshot; cambios de catálogo no alteran líneas anteriores. Estados: borrador → enviada → aceptada o rechazada. Las reglas son dominio local, no autoridad del servidor. Total actual es suma de conceptos sin cálculo fiscal: impuestos, descuentos y condiciones comerciales no acordados; no emitir documentos comerciales hasta definirlos. Sin precios, datos o branding inventados.
 
-## P2 — persistencia y seguridad (diseño, no ejecutado)
+## P2 — persistencia y seguridad (diseño original)
 Conservar las entidades servicio, cotizacion y cotizacion_linea del modelo inicial. Añadir propietario_id, marcas de servidor y borrado lógico conforme CRM. Bigint centavos con checks compatibles con dominio; FK y controles de propiedad en toda relación, cliente activo al crear, servicio activo al añadir. Desactivar catálogo sin borrar cotizaciones. Folio único asignado por servidor, no max+1 del cliente. RPC transaccional con autorización existente, validación de datos, límites, totales recalculados en PostgreSQL, UUID idempotente y control de concurrencia; diseñar permisos mínimos que impidan alteración directa de cotizaciones emitidas y bypass por API. No usar SECURITY DEFINER público sin justificación ni revisión. Releer contactos por puerto de consulta del núcleo, no importación entre módulos. Registro y bus existentes; emitir eventos solo tras éxito confirmado. Pruebas negativas reales antes de integración, sin aplicar migraciones a producción en este checkpoint.
 
 ## P3 — UI, PDF y respaldo
@@ -24,3 +24,7 @@ Próximo paso: contrato de repositorio y migración de P2 aislada con pruebas SQ
 - Borrador editable; reemplazo de conceptos por archivo lógico. Emitidas solo cambian de estado válido. Servicio inactivo impide guardado nuevo/reedición, no cambia snapshots ya guardados. Archivo lógico solo de borradores. Emitir aquí es cambiar estado explícitamente, no enviar documento a terceros.
 - Adaptador y puerto de lectura del núcleo sin dependencia entre módulos. Paginación por UUID estable, detalle con relación en una consulta, comprobación de orden y total, errores de recibo y transporte sin fingir éxito. No es snapshot global paginado. UI/PDF y publicación no incluidos. El respaldo CRM v1 no contiene nuevas tablas; la recuperación efímera de CI no sustituye el respaldo funcional de P3.
 - QA preparada: SQL con roles e identidades simulados sobre PostgreSQL 17 efímero, concurrencia con dos conexiones y dump/restore, pruebas del adaptador con transporte simulado. Pendiente de resultado CI y revisión real antes de declarar verificado. Sin aplicación de migración a producción.
+
+## Resultado P2 verificado
+
+HEAD funcional d73f57461aefd611f85636bda1e2e8aaef16d798; PR #6 borrador. CI 73/73, 30 archivos, build PASS; 52/52 controles PostgreSQL 17.12 con Auth simulado, concurrencia y recuperación efímera. [Evidencia](evidence/fase2-p2-qa.md). P2 cerrado como candidato aislado; sin migración alojada ni HTTP real. Siguiente P3 UI/PDF/respaldo, D-012 propuesta. Main intacta.
