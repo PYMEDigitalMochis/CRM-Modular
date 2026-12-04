@@ -114,3 +114,17 @@
 - Decisión candidata: pdf-lib MIT detrás de CotizacionPdfPort. Verificación de licencia oficial: https://github.com/Hopding/pdf-lib/blob/master/LICENSE.md (02/12/2026); conservar aviso de copyright/licencia. Antes de instalar, fijar versión, revisar mantenimiento y licencias transitivas, fuente Unicode e incrustación, lockfile y pruebas. Generar bytes localmente, sin enviar datos a servicios externos.
 - Alternativas: impresión del navegador (depende del soporte de Android y no entrega bytes directamente); servicio PDF remoto (costo y privacidad).
 - Consecuencias: pendiente de validación técnica y ratificación. No se introdujo dependencia ni PDF real en P1. Mantener decisiones D-001–D-011.
+
+### D-013 | Shell adaptativo y routing declarativo
+- Fecha: 2026-12-03
+- Estado: propuesta candidata, pendiente de ratificación
+- Contexto: investigación UX entregada y P3.1; cuatro destinos, Servicios pertenece a Cotizaciones.
+- Decisión candidata: shell único, cuatro destinos con barra inferior compacta/lateral ancho, Ajustes secundario, rutas canónicas UUID, React Router BrowserRouter declarativo MIT; configuración SPA existente. Inventario y guardas en docs/fase2_p3_1_navegacion.md.
+- Alternativas: hash (menos semántico), router artesanal (mayor mantenimiento).
+- Consecuencias: fijar versión, revisar licencias transitivas, lockfile, colisiones y pruebas antes de integrar. No instalada dependencia ni modificado App.
+
+### D-014 | Contexto de navegación privado y online
+- Fecha: 2026-12-03
+- Estado: propuesta candidata, pendiente de ratificación
+- Decisión candidata: filtros enumerados en URL, búsqueda libre y estado privado en memoria aislada por sesión, purga/cancelación al logout, retorno interno por allowlist, guardas no sustituyen RLS. Sin caché de datos ni sincronización offline; D-008/D-011 intactas.
+- Consecuencias: probar atrás/adelante, reintentos, borrador sucio, recarga y cambios de identidad. No constituye prueba de seguridad real.

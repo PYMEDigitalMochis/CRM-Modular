@@ -1,3 +1,14 @@
+# Estado vigente — Fase 2 P3.1 · especificación y maqueta candidata
+Fecha local 2026-12-03 America/Mazatlan. Main 3625f447; rama feat/fase2-cotizaciones parte de 9dfd73b18d14da8d544d4f924c1c7209f8fd1191; Fase 1 CERRADA, P1/P2 VERIFICADOS en candidato aislado. P3.1 entregables de diseño ejecutados y verificados en alcance documental/maqueta. PR #6 borrador sin merge; sin cambio funcional, migración ni deploy.
+- Investigación previa PDF 14 páginas, 109547 B, SHA-256 436ea13639c5b83d4db0461cc7fd3c42646aae8ba34c527c6f3e1ec77e1362ab, Biblioteca copia recuperada idéntica. Dropbox búsqueda CRM-Modular sin carpeta coincidente; RES PARCIAL.
+- [Especificación P3.1](fase2_p3_1_navegacion.md): taxonomía, inventario 16 patrones, guardas, estados, flujos, wireframes, criterios, propuestas D-013 y D-014. D-012 no ratificada, fiscalidad y condiciones por definir. No introducir almacenamiento offline.
+- Maqueta HTML privada, 18132 B, SHA-256 c178a36aa05540133cc3f1a560f93e74b41f84f74f8932fa206cda41f0d37537, Biblioteca recuperada exacta; QA Chromium headless inyección documento 54/54 controles (18 x 320/390/1280); no HTTP real, Android físico, WCAG, integración ni protección completa de borrador. FALL: acceso file:// y localhost bloqueados; alternativa set_content sin cambiar configuración. Prototipo usa hash solo para prueba local; app candidata BrowserRouter. No datos comerciales.
+- Próximo P3.2 shell/routing, P3.3 UI módulo, P3.4 PDF/respaldo, P4 migración y aceptación. P3.1 VERIFICADO como candidato, pendiente ratificación de propuestas y aceptación física integrada; Fase 2 ABIERTA. No servicios contratados, cuota ND. Notion por consolidar.
+ 
+---
+
+## Histórico anterior (no prevalece)
+
 # Estado vigente — Fase 2 P2 · persistencia candidata VERIFICADA
 Fecha local 2026-12-02 America/Mazatlan. Fase 1 CERRADA; main 3625f4475b417d197f4d8c56ce24e44825e94827 y versión estable v0.4 preservadas. P1/P2 verificados en rama aislada feat/fase2-cotizaciones. PR #6 borrador sin merge. P2 no instalado en Supabase alojado; Fase 2 abierta.
 - HEAD funcional probado d73f57461aefd611f85636bda1e2e8aaef16d798; [CI 73/73](https://github.com/PYMEDigitalMochis/CRM-Modular/actions/runs/47049068160), 30 archivos sin infracciones, build TypeScript/Vite PASS. [PostgreSQL 17.12, 52/52](https://github.com/PYMEDigitalMochis/CRM-Modular/actions/runs/47049068180): RLS 5 tablas, DML directo denegado, identidades excluida y ajena simuladas, FK, importes exactos, folio, idempotencia, CAS, estados, archivo lógico, rollback, concurrencia real, dump/restore efímero con huella idéntica de cinco tablas y RLS negativa restaurada. [Evidencia](evidence/fase2-p2-qa.md). Sin nuevas dependencias.
