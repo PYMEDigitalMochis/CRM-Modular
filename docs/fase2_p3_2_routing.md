@@ -14,3 +14,6 @@ Base 53df8ff6db57cf428c2f80e1e9e0f587d3f06162. P3.1 candidato verificado; D-013/
 ## Checkpoint C — regresión de ejecutor y QA de navegador
 - Run 47282729656: npm ci correcto, 82 pruebas previas aprobadas, archivo navigation-state.test.mjs no arrancó por parameter property de TypeScript incompatible con strip-only Node. Corrección: propiedad explícita, sin modificar ejecutor. SQL run 47282729538 PASS, sin cambio de esquema.
 - Se corrige consumo de retorno privado y salida de QA en cambio de entrada. Se agrega harness externo a src/dist y QA Chromium con Auth/repositorios simulados, URL real sobre servidor local efímero, CDP sin nueva dependencia y sin datos comerciales; no prueba Supabase ni Android. Pendiente resultado CI.
+
+## Checkpoint D — verificado
+HEAD 431ac573f6e2cba55b6f1860a40ffab3d249f524; CI 85/85, 34 archivos, build PASS, Chromium 23/23, SQL 52/52. [Expediente](evidence/fase2-p3-2-qa.md). P3.2 cerrado en candidato aislado, sin migración ni deploy. Propuestas D-013 refinada Data mode/D-014 no ratificadas. P3.3 siguiente. No atribuir prueba física ni HTTP real de Supabase a harness sintético.
