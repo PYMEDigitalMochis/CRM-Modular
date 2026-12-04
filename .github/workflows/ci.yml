@@ -44,3 +44,6 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_synthetic
           VITE_ALLOWED_USER_ID: d2f53a2a-9429-45b6-8325-f6f608f225ee
         run: npm run build -- --mode cloudflare
+
+      - name: Probar navegación en Chromium aislado
+        run: node tests/p32-browser.mjs

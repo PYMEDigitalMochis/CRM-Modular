@@ -11,7 +11,8 @@ export interface ListContext {query:string;scroll:number;}
 export class NavigationMemory {
  private readonly rows=new Map<string,ListContext>();
  private fallback:ListContext|undefined;
- constructor(private readonly limit=64){}
+ private readonly limit:number;
+ constructor(limit=64){this.limit=limit;}
  read(key:string):ListContext|undefined {const v=this.rows.get(key);return v?{...v}:undefined;}
  write(key:string,value:ListContext){this.rows.delete(key);this.rows.set(key,{query:value.query.slice(0,500),scroll:Math.max(0,Number.isFinite(value.scroll)?value.scroll:0)});while(this.rows.size>Math.max(1,this.limit)){const first=this.rows.keys().next();if(first.done)break;this.rows.delete(first.value);}}
  prepareReturn(key:string){this.fallback=this.read(key);}

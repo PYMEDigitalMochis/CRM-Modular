@@ -45,7 +45,7 @@ function ContactList({contactos,entryKey,memory,navigationType,search,navigate,o
  const [query,setQuery]=useState(()=>memory.read(entryKey)?.query??''),queryRef=useRef(query);
  const selected=new URLSearchParams(search).get('estado')??'',estado=estados.includes(selected as Contacto['estado'])?selected as Contacto['estado']:'';
  useLayoutEffect(()=>{
-  const saved=memory.read(entryKey)??memory.consumeReturn(),next=saved?.query??(navigationType==='REPLACE'?queryRef.current:'');
+  const fallback=memory.consumeReturn(),saved=memory.read(entryKey)??fallback,next=saved?.query??(navigationType==='REPLACE'?queryRef.current:'');
   queryRef.current=next;setQuery(next);window.scrollTo(0,saved?.scroll??0);
   function remember(){memory.write(entryKey,{query:queryRef.current,scroll:window.scrollY});}
   remember();window.addEventListener('scroll',remember,{passive:true});return()=>{remember();window.removeEventListener('scroll',remember);};
@@ -65,7 +65,8 @@ export function Contactos({repository,seguimiento,publish,route,navigate,entryKe
  const lastList=useRef<{key:string;search:string}|null>(null);
  useLayoutEffect(()=>{if(route.pattern==='/contactos')lastList.current={key:entryKey,search};},[route.pattern,entryKey,search]);
  useEffect(()=>{const c=new AbortController();repository.list(c.signal).then(v=>{if(!c.signal.aborted)setList({kind:'ready',contactos:v});},()=>{if(!c.signal.aborted)setList({kind:'error'});});return()=>c.abort();},[repository,attempt]);
- useEffect(()=>{if(route.pattern!=='/contactos')setQA(false);},[route.pattern]);
+ useEffect(()=>{setQA(false);},[entryKey]);
+ useLayoutEffect(()=>()=>{memory.consumeReturn();},[memory]);
  function reload(){setList({kind:'loading'});setAttempt(x=>x+1);}
  function toList(){const last=lastList.current;if(last)memory.prepareReturn(last.key);navigate('/contactos'+(last?.search??''));}
  function saved(c:Contacto){setList(old=>old.kind==='ready'?{kind:'ready',contactos:[c,...old.contactos.filter(x=>x.id!==c.id)].sort((a,b)=>Date.parse(b.actualizado_en)-Date.parse(a.actualizado_en)||a.id.localeCompare(b.id))}:old);setNotice('Cambios guardados.');navigate('/contactos/'+c.id,true);}
