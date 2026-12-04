@@ -106,3 +106,25 @@
 - Decisión: CSV explícitamente no cifrado y JSON cifrado AES-GCM con PBKDF2 local; validación estricta de formato, referencias e integridad y ensayo SQL administrativo en tablas vacías, con ROLLBACK por defecto. Sin nuevas dependencias, sin cambios de esquema ni roles. No exportar Auth ni credenciales.
 - Alternativas: dump administrativo integral (no accesible desde la app), restauración automática (requiere RPC/migración y controles adicionales).
 - Consecuencias: alcance activos visibles, no backup de plataforma; límite de 5 MiB y 20 000 filas por tabla, doble lectura sin garantía de snapshot transaccional. Antes de datos comerciales importantes, acreditar recuperación real y custodia segura.
+
+### D-012 | PDF de cotizaciones local detrás de adaptador
+- Fecha: 2026-12-02
+- Estado: propuesta
+- Contexto: descarga PDF desde Android, presupuesto cero, privacidad y separación de módulos.
+- Decisión candidata: pdf-lib MIT detrás de CotizacionPdfPort. Verificación de licencia oficial: https://github.com/Hopding/pdf-lib/blob/master/LICENSE.md (02/12/2026); conservar aviso de copyright/licencia. Antes de instalar, fijar versión, revisar mantenimiento y licencias transitivas, fuente Unicode e incrustación, lockfile y pruebas. Generar bytes localmente, sin enviar datos a servicios externos.
+- Alternativas: impresión del navegador (depende del soporte de Android y no entrega bytes directamente); servicio PDF remoto (costo y privacidad).
+- Consecuencias: pendiente de validación técnica y ratificación. No se introdujo dependencia ni PDF real en P1. Mantener decisiones D-001–D-011.
+
+### D-013 | Shell adaptativo y routing (candidato refinado)
+- Fecha: 2026-12-03
+- Estado: propuesta candidata, pendiente de ratificación
+- Contexto: investigación UX entregada y P3.1; cuatro destinos, Servicios pertenece a Cotizaciones.
+- Decisión candidata: shell único, cuatro destinos con barra inferior compacta/lateral ancho, Ajustes secundario, rutas canónicas UUID, React Router 7.18.7 MIT, createBrowserRouter + RouterProvider en Data mode sin SSR/loaders privados; refinamiento técnico de la propuesta declarativa del 03/12 por requisito useBlocker. Configuración SPA existente. Inventario y guardas en docs/fase2_p3_1_navegacion.md.
+- Alternativas: hash (menos semántico), router artesanal (mayor mantenimiento).
+- Consecuencias: versión fijada, licencias MIT transitivas, avisos y lockfile verificados en candidato P3.2; 85/85 tests, 23/23 controles Chromium sintéticos, compilación PASS. Sin ratificación ni merge/despliegue; revisar vigencia antes de producción.
+
+### D-014 | Contexto de navegación privado y online
+- Fecha: 2026-12-03
+- Estado: propuesta candidata, pendiente de ratificación
+- Decisión candidata: filtros enumerados en URL, búsqueda libre y estado privado en memoria aislada por sesión, purga/cancelación al logout, retorno interno por allowlist, guardas no sustituyen RLS. Sin caché de datos ni sincronización offline; D-008/D-011 intactas.
+- Consecuencias: P3.2 candidato verificado para Atrás/retorno explícito, reintento exacto, bloqueo borrador PUSH/POP, limpieza de contexto y pérdida de identidad, recarga con retorno inválido, en Chromium sintético. No acredita seguridad real, recuperación tras cierre forzado, accesibilidad/Android ni integración P3.3. Pendiente ratificación.

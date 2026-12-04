@@ -1,8 +1,9 @@
 import { MODULE_CONTRACT_VERSION } from './contract.ts';
 import type { ModuleManifest, RegisteredModule } from './contract.ts';
+import { isModulePattern, routeNamespace } from '../navigation/routes.ts';
 
 const VALID_ID = /^[a-z][a-z0-9_-]*$/;
-const VALID_ROUTE = /^\/[a-z0-9_/:\-]+$/;
+
 
 export function validateManifest(m: ModuleManifest): string[] {
   const errors: string[] = [];
@@ -11,7 +12,7 @@ export function validateManifest(m: ModuleManifest): string[] {
   if (!/^\d+\.\d+\.\d+$/.test(m.version)) errors.push('versión inválida');
   if (m.contrato_version !== MODULE_CONTRACT_VERSION) errors.push('versión de contrato incompatible');
   if (!m.depende_de.includes('nucleo') || m.depende_de.some(d => d !== 'nucleo')) errors.push('dependencias no admitidas');
-  if (!m.rutas.length || m.rutas.some(r => !VALID_ROUTE.test(r))) errors.push('rutas inválidas');
+  if (!m.rutas.length || m.rutas.some(r => !isModulePattern(r))) errors.push('rutas inválidas');
   if (new Set(m.rutas).size !== m.rutas.length) errors.push('rutas duplicadas');
   if (m.permisos.some(p => p !== 'leer' && p !== 'escribir')) errors.push('permisos inválidos');
   if (new Set(m.entidades).size !== m.entidades.length) errors.push('entidades duplicadas');
@@ -25,16 +26,18 @@ export class ModuleRegistry {
 
   constructor(manifests: readonly ModuleManifest[]) {
     const reservedRoutes = new Set<string>();
+    const namespaces = new Set<string>();
     for (const manifest of manifests) {
       const errors = validateManifest(manifest);
       if (this.entries.has(manifest.id)) errors.push('id duplicado');
       if (manifest.rutas.some(route => reservedRoutes.has(route))) errors.push('ruta ya registrada');
+      if (manifest.rutas.some(route => namespaces.has(routeNamespace(route)))) errors.push('espacio de rutas ocupado');
       if (errors.length) {
         this.rejected.push(`${manifest.id || '(sin id)'}: ${errors.join(', ')}`);
         continue;
       }
       this.entries.set(manifest.id, { manifest, enabled: true });
-      manifest.rutas.forEach(route => reservedRoutes.add(route));
+      manifest.rutas.forEach(route => { reservedRoutes.add(route); namespaces.add(routeNamespace(route)); });
     }
   }
 

@@ -8,11 +8,13 @@ const violations = [];
 for (const file of files) {
   const location = relative(base, file).replaceAll('\\', '/');
   const content = await readFile(file, 'utf8');
-  const imports = [...content.matchAll(/(?:from\s*|import\s*\()['"]([^'"]+)['"]/g)].map(x => x[1]);
+  const imports = [...content.matchAll(/(?:from\s*|import\s*(?:\(\s*)?)['"]([^'"]+)['"]/g)].map(x => x[1]);
   for (const dep of imports) {
-    if (location.startsWith('core/') && dep.includes('/modules/')) violations.push(`${location}: core importa módulo`);
-    if (location.startsWith('modules/') && dep.includes('/adapters/')) violations.push(`${location}: módulo importa proveedor`);
-    if (location.startsWith('modules/') && dep.startsWith('.') && relative(base, resolve(dirname(file), dep)).replaceAll('\\', '/').startsWith('modules/') && !relative(base, resolve(dirname(file), dep)).replaceAll('\\', '/').startsWith(location.split('/').slice(0,2).join('/') + '/')) violations.push(`${location}: dependencia entre módulos`);
+    if (!dep.startsWith('.')) continue;
+    const target = relative(base, resolve(dirname(file), dep)).replaceAll('\\', '/');
+    if (location.startsWith('core/') && /^(modules|adapters|app)\//.test(target)) violations.push(`${location}: core importa capa externa`);
+    if (location.startsWith('modules/') && /^(adapters|app)\//.test(target)) violations.push(`${location}: módulo importa proveedor/composición`);
+    if (location.startsWith('modules/') && target.startsWith('modules/') && !target.startsWith(location.split('/').slice(0,2).join('/') + '/')) violations.push(`${location}: dependencia entre módulos`);
   }
 }
 if (violations.length) { console.error(violations.join('\n')); process.exitCode = 1; }

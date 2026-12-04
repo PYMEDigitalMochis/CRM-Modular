@@ -1,0 +1,52 @@
+name: P2 PostgreSQL aislado
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/candidates/fase2_cotizaciones.sql'
+      - 'supabase/tests/**'
+      - '.github/workflows/cotizaciones-db.yml'
+permissions:
+  contents: read
+concurrency:
+  group: cotizaciones-db-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: qa_local_only
+          POSTGRES_DB: crm_qa
+        options: >-
+          --health-cmd "pg_isready -U postgres -d crm_qa"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Instalar esquema sintético y candidato
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          for sql in supabase/tests/p2_bootstrap.sql supabase/migrations/20261125_crm_fase1_acceso_cerrado.sql supabase/candidates/fase2_cotizaciones.sql; do
+            docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d crm_qa < "$sql"
+          done
+      - name: Seguridad, integridad, estado e idempotencia
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d crm_qa < supabase/tests/p2.sql
+      - name: Concurrencia en conexiones independientes
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash supabase/tests/p2_concurrency.sh
+      - name: Recuperación y hash independiente
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash supabase/tests/p2_recovery.sh

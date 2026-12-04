@@ -1,3 +1,59 @@
+# Estado vigente — Fase 2 P3.2 · shell y routing candidato VERIFICADO
+Fecha local 2026-12-03 America/Mazatlan; ejecución CI 2026-12-04 UTC. Fase 1 CERRADA, main 3625f4475b417d197f4d8c56ce24e44825e94827, v0.4 preservada; P1/P2 y P3.1 verificados en alcance candidato. PR #6 borrador sin merge. P3.2 CERRADO como candidato aislado, Fase 2 ABIERTA.
+- HEAD funcional probado 431ac573f6e2cba55b6f1860a40ffab3d249f524; [CI](https://github.com/PYMEDigitalMochis/CRM-Modular/actions/runs/47283487009) 85/85, 34 archivos sin infracciones detectadas, TypeScript/Vite PASS, Chromium 23/23 (320/390/1280 CSS px; Auth/repositorios sintéticos, historial real, guardas, reintento, pérdida de sesión, layout, sin peticiones externas/excepciones). [SQL regresión](https://github.com/PYMEDigitalMochis/CRM-Modular/actions/runs/47283486987) 52/52, sin cambio esquema. [Evidencia](evidence/fase2-p3-2-qa.md).
+- Shell y Contactos con rutas canónicas, lista/detalle/alta/edición/seguimiento, acceso a respaldo y QA, memoria privada acotada, bloqueo borrador/escritura incierta, sesión/retorno y desactivación de módulo. Cotizaciones/Servicios destinos informativos sin API; no interfaz operativa P3.3. React Router 7.18.7 + cookie 1.1.1 y set-cookie-parser 2.7.3 MIT, avisos originales, lockfile y npm ci verificados; auditoría ejecución 0 avisos al resolver. D-013 refinada candidata Data mode por useBlocker; D-014 y D-012 propuestas no ratificadas. D-001–D-011 intactas.
+- FALL registrado: falso positivo límites corregido por destino normalizado, constructor Node strip-only corregido, arranque Chromium sin DevTools corregido con opción CI efímera y diagnóstico; causa exacta inicial ND. Guarda main mal transcrita corregida antes de escritura; DNS npm local bloqueado, resolución runner real. Todos los controles finales acreditados en CI. Antes de producción revisar dependencias, Android/TalkBack/reflow, HTTP real, sesión, recarga y cierre forzado (beforeunload mejor esfuerzo), custodia. No desplegado, no migración, no datos comerciales. No repetir QA cerrada sin cambios.
+- Siguiente P3.3 interfaz catálogo/cotizaciones conectada a adaptador P2, pruebas sintéticas (migración alojada pendiente); P3.4 PDF/respaldo; P4 autorización y migración/HTTP real/Android. Fiscalidad, identidad y términos sin definir, no emitir comercialmente.
+- RES: PDF y maqueta privados ya preservados en Biblioteca, GitHub rama candidata; Dropbox destino específico pendiente (RES PARCIAL). Notion consolidar evidencia. Cuotas exactas ND, gasto adicional contratado $0 MXN.
+
+---
+
+## Histórico anterior (no prevalece)
+
+# Estado vigente — Fase 2 P3.1 · especificación y maqueta candidata
+Fecha local 2026-12-03 America/Mazatlan. Main 3625f447; rama feat/fase2-cotizaciones parte de 9dfd73b18d14da8d544d4f924c1c7209f8fd1191; Fase 1 CERRADA, P1/P2 VERIFICADOS en candidato aislado. P3.1 entregables de diseño ejecutados y verificados en alcance documental/maqueta. PR #6 borrador sin merge; sin cambio funcional, migración ni deploy.
+- Investigación previa PDF 14 páginas, 109547 B, SHA-256 436ea13639c5b83d4db0461cc7fd3c42646aae8ba34c527c6f3e1ec77e1362ab, Biblioteca copia recuperada idéntica. Dropbox búsqueda CRM-Modular sin carpeta coincidente; RES PARCIAL.
+- [Especificación P3.1](fase2_p3_1_navegacion.md): taxonomía, inventario 16 patrones, guardas, estados, flujos, wireframes, criterios, propuestas D-013 y D-014. D-012 no ratificada, fiscalidad y condiciones por definir. No introducir almacenamiento offline.
+- Maqueta HTML privada, 18132 B, SHA-256 c178a36aa05540133cc3f1a560f93e74b41f84f74f8932fa206cda41f0d37537, Biblioteca recuperada exacta; QA Chromium headless inyección documento 54/54 controles (18 x 320/390/1280); no HTTP real, Android físico, WCAG, integración ni protección completa de borrador. FALL: acceso file:// y localhost bloqueados; alternativa set_content sin cambiar configuración. Prototipo usa hash solo para prueba local; app candidata BrowserRouter. No datos comerciales.
+- Próximo P3.2 shell/routing, P3.3 UI módulo, P3.4 PDF/respaldo, P4 migración y aceptación. P3.1 VERIFICADO como candidato, pendiente ratificación de propuestas y aceptación física integrada; Fase 2 ABIERTA. No servicios contratados, cuota ND. Notion por consolidar.
+ 
+---
+
+## Histórico anterior (no prevalece)
+
+# Estado vigente — Fase 2 P2 · persistencia candidata VERIFICADA
+Fecha local 2026-12-02 America/Mazatlan. Fase 1 CERRADA; main 3625f4475b417d197f4d8c56ce24e44825e94827 y versión estable v0.4 preservadas. P1/P2 verificados en rama aislada feat/fase2-cotizaciones. PR #6 borrador sin merge. P2 no instalado en Supabase alojado; Fase 2 abierta.
+- HEAD funcional probado d73f57461aefd611f85636bda1e2e8aaef16d798; [CI 73/73](https://github.com/PYMEDigitalMochis/CRM-Modular/actions/runs/47049068160), 30 archivos sin infracciones, build TypeScript/Vite PASS. [PostgreSQL 17.12, 52/52](https://github.com/PYMEDigitalMochis/CRM-Modular/actions/runs/47049068180): RLS 5 tablas, DML directo denegado, identidades excluida y ajena simuladas, FK, importes exactos, folio, idempotencia, CAS, estados, archivo lógico, rollback, concurrencia real, dump/restore efímero con huella idéntica de cinco tablas y RLS negativa restaurada. [Evidencia](evidence/fase2-p2-qa.md). Sin nuevas dependencias.
+- FALL: dos runs sin jobs por contexto job.services en jobs.env; causa identificada y corregida con env de pasos. CI final aprobada. Contenedor chat sin PostgreSQL/CLI ni DNS; alternativa gratuita GitHub estándar público. Guarda de persistencia con SHA mal transcrita detectada antes de escritura y corregida tras relectura.
+- Decisiones operativas P2: folio COT-000001 en borrador, consecutivo por propietario, no reutilización de archivo; contador y recibos privados recuperables, revisión entera CAS, escritor privado definer y RPC público invoker; FK compuesta exige índice adicional de contacto. Líneas sustituidas archivadas, emitidas inmutables salvo transiciones. Precio indefinido distinto de cero; sin cálculo fiscal ni emisión comercial. Mantener UUID/payload hasta confirmación; recibo histórico no estado actual. Revisar retención y recuperación del libro conforme D-011.
+- P3 UI responsive, PDF local (D-012 propuesta), datos/condiciones fiscales y respaldo ampliado. P4 promoción y migración autorizadas, comprobar crm_private no expuesto, asesores, Auth/PostgREST/HTTP real, permisos y Android. Sin datos comerciales ni nueva prueba física. No confundir recuperación efímera con D-011.
+- RES: GitHub rama candidata, Notion bitácora por consolidar; Dropbox destino específico pendiente. Cuotas exactas ND; cero gasto adicional contratado. P2 CERRADO en alcance candidato aislado; no certificación de producción.
+
+---
+
+## Histórico anterior (no prevalece)
+
+# Estado vigente — Fase 2 P2 · persistencia candidata
+Fecha 2026-12-02 America/Mazatlan. Fase 1 CERRADA, main 3625f447 intacta. P1 verificado según evidencia previa. P2 SQL candidato, puerto/adaptador y pruebas de PostgreSQL aislado y transporte simulado implementados, ejecución CI pendiente. Sin aplicar migración al proyecto alojado.
+- Tablas servicio, cotizacion, cotizacion_linea; FK de propietario compuestas, RLS para lecturas, DML directo revocado, RPC público invoker y escritor privado definer con auth.uid y bloqueo por propietario. Centavos bigint, contador transaccional, revisión CAS, recibos idempotentes por operación y huella. Archivo lógico de borradores y líneas sustituidas; no reabrir ni editar emitidas.
+- Pruebas efímeras preparadas: roles/identidades simuladas, controles negativos, totales, estados, reintentos, rollback, conexiones concurrentes, pg_dump/restore y huella de cinco tablas; no HTTP Supabase ni QA Android. El contenedor de chat carece de PostgreSQL/CLI y DNS externo; candidato fuera de migrations hasta promoción autorizada. CI estándar público PostgreSQL 17, sin secretos reales ni despliegue.
+- Pendientes: resultado CI, P3 UI/PDF/respaldo, verificación REST real, migración autorizada. D-012 sigue propuesta. Cuotas exactas ND, cero nuevos servicios. RES GitHub rama candidata; Notion por actualizar, Dropbox pendiente.
+
+---
+
+## Histórico anterior (no prevalece)
+
+# Estado vigente — Fase 2 P1 · Cotizaciones y catálogo
+Fecha: 2026-12-02 America/Mazatlan. Fase 1 CERRADA en main 3625f447; producción v0.4 sin cambios. Titular autorizó avanzar a Fase 2. Rama feat/fase2-cotizaciones, P1 dominio implementado y verificado localmente: 14/14 pruebas y TypeScript estricto aislado (Node 22.16.0, TS 5.8.3). No CI, persistencia, interfaz ni PDF real acreditados. Sin dependencias nuevas ni gastos contratados.
+- Contrato dominio con cuatro servicios sin precios inventados, centavos MXN exactos, snapshots de conceptos, validación y estados cerrados. Límites provisionales y sin cálculo fiscal; no emitir cotizaciones comerciales.
+- D-012 propuesta PDF local pdf-lib MIT, verificación oficial y alternativas en docs/fase2_cotizaciones.md; versión, fuentes y dependencias pendientes. No ratificada ni instalada.
+- Próximo: P2 persistencia/RLS y pruebas transaccionales aisladas; P3 UI/PDF/respaldo; P4 integración y aceptación Android. Sin migración, merge ni deploy. Cuotas ND. Fase 1 permanece cerrada.
+- RES: rama GitHub candidata. Dropbox pendiente de destino específico; custodia integral no acreditada.
+
+---
+
+## Histórico anterior (Fase 1 cerrada)
+
 # Estado vigente — CRM-Modular v0.4 · Fase 1 CERRADA
 Fecha del expediente: 2026-12-02. D-001–D-011 vigentes. CIC: cierre técnico y administrativo de Fase 1 VERIFICADO, alcance núcleo y Contactos/prospectos de propietario único. No equivale a certificación multiagencia, auditoría universal ni backup integral de plataforma.
 
