@@ -1,4 +1,5 @@
 import {useLayoutEffect,useRef,useState} from 'react';
+import {useProtection} from '../../core/navigation/guard';
 import type {CoreEvent} from '../../core/events/bus';
 import type {ContactosRepository} from './contract';
 import type {SeguimientoRepository} from './seguimiento';
@@ -8,6 +9,7 @@ function read():QAReport|null {const v=localStorage.getItem(journal);if(!v)retur
 function load(){try{return {report:read(),error:false};}catch{return {report:null,error:true};}}
 export function QA({repository,seguimiento,publish,close}:{repository:ContactosRepository;seguimiento:SeguimientoRepository;publish:(e:CoreEvent)=>void;close:()=>void}){
  const [initial]=useState(load),[report,setReport]=useState(initial.report),[busy,setBusy]=useState(false),[consent,setConsent]=useState(false),[notice,setNotice]=useState(initial.error?'Diario local inaccesible; no se permiten escrituras.':'');
+ useProtection(busy?'pending':'none');
  const scope=useRef<AbortController|null>(null),pending=useRef(false);
  useLayoutEffect(()=>{const c=new AbortController();scope.current=c;return()=>c.abort();},[]);
  function persist(r:QAReport){localStorage.setItem(journal,JSON.stringify(r));if(!scope.current?.signal.aborted)setReport(r);}

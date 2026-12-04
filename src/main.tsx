@@ -1,6 +1,11 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client';
-import { App } from './app/App';
-const el = document.getElementById('root');
-if (!el) throw new Error('No se encontró #root');
-createRoot(el).render(<React.StrictMode><App /></React.StrictMode>);
+import {createRoot} from 'react-dom/client';
+import {createBrowserRouter} from 'react-router';
+import {RouterProvider} from 'react-router/dom';
+import {App} from './app/App';
+import {createAppServices} from './app/composition';
+const el=document.getElementById('root');
+if(!el)throw new Error('No se encontró #root');
+const services=createAppServices();
+const router=createBrowserRouter([{path:'*',element:<App services={services}/> }]);
+createRoot(el).render(<React.StrictMode><RouterProvider router={router}/></React.StrictMode>);
